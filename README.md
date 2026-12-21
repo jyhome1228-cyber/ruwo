@@ -5,6 +5,8 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
+v27: RUWO 자체 CPU WASM 번역(Bergamot 2.1 모델, 영어 경유), 외부 번역 API·브라우저 내장 기능 제거. 방향별 약 111MB 다운로드. [실제 추론 검수 기록](docs/qa/2026-12-21-v27-bergamot.md).
+
 v20: 실무 용어 210개, 부정·조건·의무·시간·완료·요청 말투 경고, 문맥 지정 Hy-MT2 실험 비교. [v20 검수 기록](docs/qa/2026-12-21-v20-engine-review.md).
 
 v19: 실무 용어 112개(실험 후보), 불가능한 재번역 호출 사전 차단, 전체 280문장 실행 옵션과 선택 기반 검증실, 결재/결제 의미 경고. [v19 검수 기록](docs/qa/2026-12-21-v19-engine-review.md).
@@ -16,7 +18,7 @@ v17 실험: 새 합성 홀드아웃 200문장, Hy-MT2 1.8B 웹 실험(명시 동
 v16 1차: 원본 디자인과 Chrome 무료 번역 유지. 실무 고위험 의미 경고 추가, 검증실에 자동 미채택 문맥 명확화 후보 G 추가. 기존 공개 v15.1에서 동일 80개 문장 두 모드 160회 실제 실행 성공. 의미 정확도는 개선 검증 중이며 새 기반 모델을 공개 엔진으로 교체하지 않음. [2026-12-21 검수 기록](docs/qa/2026-12-21-engine-review.md).
 
 ## 기술 및 구조
-HTML, CSS, Vanilla JavaScript 기반 MPA. 빌드 도구 없음. 실험용 엔진 모듈만 버전 고정 외부 라이브러리를 지연 로딩하며 공개 UI에는 미연결.
+HTML, CSS, Vanilla JavaScript 기반 MPA. 빌드 도구 없음. 공개 UI는 로컬 WASM 엔진을 실행하며 고정된 모델 자산만 최초 다운로드한다.
 
 - index.html: 메인 진입점
 - assets/: 승인된 브랜드 자산
