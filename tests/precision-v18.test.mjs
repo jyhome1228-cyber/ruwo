@@ -51,3 +51,8 @@ test("public pipeline corrects only explicit product count subset and records ch
  }
  assert.equal(correctProductSubset({text:"제품 500개 중 8개가 불량입니다.",source:"ko",output:"在500种产品中，9种不合格。"}).changes.length,0);
 });
+
+test("deadline versus start-time semantic regression is flagged",()=>{
+ assert.ok(warn("集装箱进场截止时间为18日上午11点。","컨테이너 반입 시작 시간은 18일 오전 11시입니다.","zh-Hans").some(x=>x.includes("마감과 시작")));
+ assert.deepEqual(warn("集装箱进场截止时间为18日上午11点。","컨테이너 반입 마감 시간은 18일 오전 11시입니다.","zh-Hans"),[]);
+});

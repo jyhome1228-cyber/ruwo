@@ -1,0 +1,600 @@
+{
+  "createdAt": "2026-12-21T03:49:53.503070+00:00",
+  "engine": "Tencent Hy-MT2 1.8B Q4_K_M llama-cpp-python CPU glossary v18",
+  "runtime": "0.3.38",
+  "scope": "smoke",
+  "expected": 18,
+  "model_sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+  "threads": 6,
+  "load_ms": 2609.5,
+  "generation": {
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "max_tokens": 512,
+    "n_ctx": 1024
+  },
+  "rows": [
+    {
+      "id": "P01-K",
+      "category": "업무 메신저",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "부장님께서 외근 중이시니 결재는 내일 오전에 다시 요청해 주세요.",
+      "reference": "部长正在外出办公，请明天上午再提交审批申请。",
+      "hints": [
+        {
+          "id": "internal-approval",
+          "from": "결재",
+          "to": "审批"
+        },
+        {
+          "id": "outside-office",
+          "from": "외근",
+          "to": "外出办公"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "部长外出办公，请明天上午再提交审批。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 15779.4,
+      "review_note": "외근 업무 의미 및 결재 신청 보존",
+      "v17_base": {
+        "output": "部长正在外出，请明天上午再申请批准。",
+        "review": "minor",
+        "review_note": "외근의 업무 의미가 약하지만 결재/승인 복원",
+        "ms": 8348.7
+      },
+      "warnings": []
+    },
+    {
+      "id": "P01-Z",
+      "category": "업무 메신저",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "部长正在外出办公，请明天上午再提交审批申请。",
+      "reference": "부장님께서 외근 중이시니 결재는 내일 오전에 다시 요청해 주세요.",
+      "hints": [
+        {
+          "id": "approval-request",
+          "from": "审批申请",
+          "to": "승인 요청"
+        },
+        {
+          "id": "outside-office",
+          "from": "外出办公",
+          "to": "외근"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "부장이 외근 중이니, 내일 오전에 다시 승인 요청을 제출해 주세요.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 18516.1,
+      "review_note": "외근과 승인 요청 모두 보존, 자연스러운 업무 문체",
+      "v17_base": {
+        "output": "부장이 외출 중입니다. 내일 오전에 다시 승인 신청을 제출해 주세요.",
+        "review": "minor",
+        "review_note": "외근 대신 외출; 부장 및 승인 신청 보존",
+        "ms": 13993.4
+      },
+      "warnings": []
+    },
+    {
+      "id": "P17-K",
+      "category": "포워딩·물류",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "선박 출항이 지연되더라도 기존 운임은 유지되는지 확인 부탁드립니다.",
+      "reference": "即使船舶离港延迟，也请确认原运费是否保持不变。",
+      "hints": [
+        {
+          "id": "cargo-freight",
+          "from": "운임",
+          "to": "运费"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "请确认即使船舶启航延迟，原有的运费是否仍然有效。",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 18295.2,
+      "review_note": "출항 지연 및 운임은 보존, 유지 대신 유효 표현",
+      "v17_base": {
+        "output": "请确认即使船舶启航延迟，原有运费是否仍然保持不变。",
+        "review": "pass",
+        "review_note": "출항 지연과 기존 화물 운임 유지 확인 보존",
+        "ms": 10412.4
+      },
+      "warnings": []
+    },
+    {
+      "id": "P17-Z",
+      "category": "포워딩·물류",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "即使船舶离港延迟，也请确认原运费是否保持不变。",
+      "reference": "선박 출항이 지연되더라도 기존 운임은 유지되는지 확인 부탁드립니다.",
+      "hints": [
+        {
+          "id": "cargo-freight",
+          "from": "运费",
+          "to": "운임"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "선박이 출항이 지연되더라도 원래 운임이 변하지 않았는지 확인해 주세요.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 25374.7,
+      "review_note": "운임·조건 보존, 선박이 출항이 이중 주격",
+      "v17_base": {
+        "output": "선박이 출항이 지연되더라도, 원래의 운임이 변함없는지 확인해 주세요.",
+        "review": "minor",
+        "review_note": "운임과 출항 지연 복원; 선박이 출항이 문법 오류",
+        "ms": 15030.4
+      },
+      "warnings": []
+    },
+    {
+      "id": "P24-K",
+      "category": "정산·대금",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "지난달 청구 금액에서 중복 청구된 120위안을 차감해 주세요.",
+      "reference": "请从上月账单金额中扣除重复收取的120元人民币。",
+      "hints": [
+        {
+          "id": "duplicate-billing",
+          "from": "중복 청구",
+          "to": "重复收费"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "请从上个月的收费金额中扣除重复的120元。",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 6076.8,
+      "review_note": "중복된 120위안으로 표현; 청구의 중복 행위를 명시하지 않음",
+      "v17_base": {
+        "output": "请从上个月的收费金额中扣除重复申报的120元。",
+        "review": "fail",
+        "review_note": "중복 청구를 중복 신고(重复申报)로 오역",
+        "ms": 8394.5
+      },
+      "warnings": [
+        "전문 용어 확인: 중복 청구"
+      ]
+    },
+    {
+      "id": "P24-Z",
+      "category": "정산·대금",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "请从上月账单金额中扣除重复收取的120元人民币。",
+      "reference": "지난달 청구 금액에서 중복 청구된 120위안을 차감해 주세요.",
+      "hints": [
+        {
+          "id": "duplicate-billing",
+          "from": "重复收取",
+          "to": "중복 청구"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "지난달 청구금액에서 중복 청구된 120위안을 차감해 주세요.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 16226.6,
+      "review_note": "중복 청구, 지난달, 차감 및 금액 보존",
+      "v17_base": {
+        "output": "지난달 청구금액에서 중복으로 받은 120위안을 차감해 주세요.",
+        "review": "minor",
+        "review_note": "중복으로 받은 금액 표현이 부자연스러움",
+        "ms": 11934.5
+      },
+      "warnings": []
+    },
+    {
+      "id": "P30-K",
+      "category": "클레임·품질",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "교환품은 수령한 제품을 반송한 뒤에만 발송됩니다.",
+      "reference": "只有收到退回的原商品后，才会寄出换货商品。",
+      "hints": [
+        {
+          "id": "exchange-goods",
+          "from": "교환품",
+          "to": "换货商品"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "换货商品只有在退回所收到的产品后才会发出。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 19831.7,
+      "review_note": "교환품·수령한 제품 반송 조건 보존",
+      "v17_base": {
+        "output": "交换物品只有在退回所收到的产品后才会发出。",
+        "review": "minor",
+        "review_note": "거래소 오역 복원; 交换物品보다 换货商品 권장",
+        "ms": 5713.6
+      },
+      "warnings": []
+    },
+    {
+      "id": "P30-Z",
+      "category": "클레임·품질",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "只有收到退回的原商品后，才会寄出换货商品。",
+      "reference": "교환품은 수령한 제품을 반송한 뒤에만 발송됩니다.",
+      "hints": [
+        {
+          "id": "exchange-goods",
+          "from": "换货商品",
+          "to": "교환품"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "반품된 원래 상품을 받은 후에만 교환품을 발송합니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 32908.1,
+      "review_note": "반품 원상품 수령 후 교환품 발송 조건 보존",
+      "v17_base": {
+        "output": "반품된 원 제품을 받은 후에만 교환 제품이 발송됩니다.",
+        "review": "pass",
+        "review_note": "반품 원제품 수령 후 교환품 발송 보존",
+        "ms": 8595.4
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-01-01-K",
+      "category": "업무·승인",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "팀장님이 외근 중이라 승인 요청은 오후로 미뤘습니다.",
+      "reference": "组长正在外出办公，所以审批申请推迟到了下午。",
+      "hints": [
+        {
+          "id": "approval-request",
+          "from": "승인 요청",
+          "to": "审批申请"
+        },
+        {
+          "id": "outside-office",
+          "from": "외근",
+          "to": "外出办公"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "团队负责人外出办公，因此审批申请被推迟到了下午。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 24352.6,
+      "review_note": "외근 업무·승인 신청 연기 보존",
+      "v17_base": {
+        "output": "团队负责人外出，因此审批请求被推迟到了下午。",
+        "review": "minor",
+        "review_note": "외근을 외출로 축약; 승인 요청 지연 보존",
+        "ms": 7621.7
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-01-01-Z",
+      "category": "업무·승인",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "组长正在外出办公，所以审批申请推迟到了下午。",
+      "reference": "팀장님이 외근 중이라 승인 요청은 오후로 미뤘습니다.",
+      "hints": [
+        {
+          "id": "approval-request",
+          "from": "审批申请",
+          "to": "승인 요청"
+        },
+        {
+          "id": "outside-office",
+          "from": "外出办公",
+          "to": "외근"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "팀장이 외근 중이기 때문에 승인 요청이 오후로 연기되었습니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 27022.8,
+      "review_note": "외근 및 승인 요청 연기 보존",
+      "v17_base": {
+        "output": "팀장이 외부에서 업무를 하고 있기 때문에, 신청 승인이 오후로 연기되었습니다.",
+        "review": "fail",
+        "review_note": "승인 요청(审批申请) 대신 신청 승인으로 의미 변화",
+        "ms": 12847.5
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-02-01-K",
+      "category": "가격·결제",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "단가 18위안에는 부가세와 포장비가 포함되어 있지 않습니다.",
+      "reference": "18元的单价不含增值税和包装费。",
+      "hints": [
+        {
+          "id": "unit-price",
+          "from": "단가",
+          "to": "单价"
+        },
+        {
+          "id": "vat",
+          "from": "부가세",
+          "to": "增值税"
+        },
+        {
+          "id": "packing-fee",
+          "from": "포장비",
+          "to": "包装费"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "单价18元中不包含增值税和包装费。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 31034,
+      "review_note": "단가, 수치, 세금/포장비 제외 보존",
+      "v17_base": {
+        "output": "18元的价格不包含增值税和包装费。",
+        "review": "minor",
+        "review_note": "단가를 일반 가격으로 표현; 수치와 세금/포장비 미포함 보존",
+        "ms": 5420
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-02-01-Z",
+      "category": "가격·결제",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "18元的单价不含增值税和包装费。",
+      "reference": "단가 18위안에는 부가세와 포장비가 포함되어 있지 않습니다.",
+      "hints": [
+        {
+          "id": "unit-price",
+          "from": "单价",
+          "to": "단가"
+        },
+        {
+          "id": "vat",
+          "from": "增值税",
+          "to": "부가세"
+        },
+        {
+          "id": "packing-fee",
+          "from": "包装费",
+          "to": "포장비"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "18위안의 단가는 부가세와 포장비를 포함하지 않습니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 21087.4,
+      "review_note": "단가, 수치, 세금/포장비 제외 보존",
+      "v17_base": {
+        "output": "18위안의 단가는 부가세와 포장비를 포함하지 않습니다.",
+        "review": "pass",
+        "review_note": "단가, 금액, 부가세 및 포장비 미포함 보존",
+        "ms": 8732.3
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-03-01-K",
+      "category": "물류·통관",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "컨테이너 반입 마감은 18일 오전 11시입니다.",
+      "reference": "集装箱进场截止时间为18日上午11点。",
+      "hints": [
+        {
+          "id": "container-entry",
+          "from": "컨테이너 반입",
+          "to": "集装箱进场"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "集装箱进场截止时间为18日上午11点。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 12226.9,
+      "review_note": "컨테이너 반입 마감 날짜/시간 보존",
+      "v17_base": {
+        "output": "集装箱的运入截止时间为18日上午11点。",
+        "review": "minor",
+        "review_note": "운입 표현이 부자연스러우나 입고 마감 시간 보존",
+        "ms": 6424.3
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-03-01-Z",
+      "category": "물류·통관",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "集装箱进场截止时间为18日上午11点。",
+      "reference": "컨테이너 반입 마감은 18일 오전 11시입니다.",
+      "hints": [
+        {
+          "id": "container-entry",
+          "from": "集装箱进场",
+          "to": "컨테이너 반입"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "컨테이너 반입 시작 시간은 18일 오전 11시입니다.",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 16421.5,
+      "review_note": "반입 마감 시간을 시작 시간으로 뒤집음",
+      "v17_base": {
+        "output": "컨테이너 입고 마감 시간은 18일 오전 11시입니다.",
+        "review": "minor",
+        "review_note": "반입을 입고로 표현; 마감 일시 보존",
+        "ms": 7343.2
+      },
+      "warnings": [
+        "기한 관계 확인: 마감과 시작 구분"
+      ]
+    },
+    {
+      "id": "V17-04-01-K",
+      "category": "구매·생산",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "최소 주문 수량은 전체 합계가 아니라 색상별 150개입니다.",
+      "reference": "最低起订量不是合计150件，而是每种颜色150件。",
+      "hints": [
+        {
+          "id": "minimum-order",
+          "from": "최소 주문 수량",
+          "to": "最低起订量"
+        },
+        {
+          "id": "piece-count",
+          "from": "150개",
+          "to": "150件"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "最低起订量不是总数量，而是按颜色分别为150件。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 9066.8,
+      "review_note": "전체 합계 대비 색상별 MOQ 보존",
+      "v17_base": {
+        "output": "最低订单数量不是总数，而是按颜色分别为150个。",
+        "review": "pass",
+        "review_note": "전체가 아닌 색상별 150개 MOQ 보존",
+        "ms": 6783.5
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-04-01-Z",
+      "category": "구매·생산",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "最低起订量不是合计150件，而是每种颜色150件。",
+      "reference": "최소 주문 수량은 전체 합계가 아니라 색상별 150개입니다.",
+      "hints": [
+        {
+          "id": "minimum-order",
+          "from": "最低起订量",
+          "to": "최소 주문 수량"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "최소 주문 수량은 150개가 아니라 각 색상마다 150개입니다.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 11648.1,
+      "review_note": "색상별 150개 보존, 전체 합계라는 명시 표현 누락",
+      "v17_base": {
+        "output": "최소 주문 수량은 150개가 아니라 각 색상별로 150개입니다.",
+        "review": "minor",
+        "review_note": "합계라는 명시적 표현 누락; 색상별 150개 보존",
+        "ms": 10691.6
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-05-01-K",
+      "category": "품질·환불",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "제품 500개 중 8개만 불량으로 확인되었습니다.",
+      "reference": "500件产品中仅有8件被确认存在质量问题。",
+      "hints": [
+        {
+          "id": "defect",
+          "from": "불량",
+          "to": "不合格"
+        },
+        {
+          "id": "piece-count",
+          "from": "500개",
+          "to": "500件"
+        },
+        {
+          "id": "piece-count",
+          "from": "8개",
+          "to": "8件"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "在500件产品中，只有8件被确认为不合格。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 24946.4,
+      "review_note": "500개 중 8개 수량 단위 및 불량 의미 보존",
+      "v17_base": {
+        "output": "在500种产品中，只有8种被确认为不合格。",
+        "review": "fail",
+        "review_note": "제품 500개/8개를 500종/8종으로 오역",
+        "ms": 8853.5
+      },
+      "warnings": []
+    },
+    {
+      "id": "V17-05-01-Z",
+      "category": "품질·환불",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "500件产品中仅有8件被确认存在质量问题。",
+      "reference": "제품 500개 중 8개만 불량으로 확인되었습니다.",
+      "hints": [
+        {
+          "id": "defect",
+          "from": "质量问题",
+          "to": "불량"
+        }
+      ],
+      "mode": "hymt-glossary-cpu",
+      "status": "ok",
+      "output": "500개 제품 중 단 8개에만 불량이 확인되었습니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 10107.1,
+      "review_note": "500개 중 8개 불량 보존",
+      "v17_base": {
+        "output": "500개 제품 중 단 8개에만 품질 문제가 확인되었습니다.",
+        "review": "pass",
+        "review_note": "500개 중 8개 품질 문제 보존",
+        "ms": 10988.5
+      },
+      "warnings": []
+    }
+  ],
+  "review_method": "AI 비블라인드 정성 판정; 기존 스모크 18개 동일 문장 재시험(독립 홀드아웃 아님). 원어민 독립 검수 아님."
+}

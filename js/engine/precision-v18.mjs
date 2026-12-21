@@ -36,6 +36,8 @@ export function precisionWarnings({text,source,output}){
   const counts=new Map();for(const n of actual)counts.set(n,(counts.get(n)||0)+1);
   if(expected.some(n=>{const k=counts.get(n)||0;counts.set(n,k-1);return k<=0;}))warnings.push("수량·단위 연결 확인: "+d.label);
  }
+ if(lang==="zh"&&/截止时间|截止日期|截止期限|最后期限/u.test(text)&&!/마감|기한|종료\s*(?:시간|일시)|까지|최종\s*(?:시간|일자)/u.test(output))warnings.push("기한 관계 확인: 마감과 시작 구분");
+ if(lang==="ko"&&/마감\s*(?:시간|일시|일자|기한)|(?:반입|제출|신청|주문|접수|납품)\s*마감/u.test(text)&&!/截止|截至|最后期限|到期|结束|最晚/u.test(output))warnings.push("기한 관계 확인: 마감과 시작 구분");
  return [...new Set(warnings)];
 }
 

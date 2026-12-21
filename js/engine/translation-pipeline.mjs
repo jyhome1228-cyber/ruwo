@@ -4,7 +4,7 @@ import {sourceVariant} from "./source-normalization.mjs?v=151";
 import {evaluateCandidate,verifiedWalkingInsertion} from "./candidate-selection.mjs?v=151";
 import {verifiedQuestionRecovery} from "./segmented-native.mjs?v=151";
 import {businessWarnings} from "./business-context.mjs?v=16";
-import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=18";
+import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=18.1";
 export const PIPELINE_VERSION="ruwo-pipeline-7";
 const questions=t=>(t.match(/[?？]/g)||[]).length;
 const quoted=t=>/["“”‘’「」『』]/u.test(t);

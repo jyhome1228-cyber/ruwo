@@ -1,11 +1,11 @@
 import {createModelLoader} from "../engine/model-loader.mjs?v=18";
 import {createNativeTranslator} from "../engine/native-translator.mjs?v=151";
-import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=18";
+import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=18.1";
 import {runBenchmark,latencySummary} from "../engine/benchmark.mjs?v=151";
 import {PRACTICAL_CASES} from "../../data/practical-cases.mjs?v=1";
 import {HOLDOUT_V17} from "../../data/holdout-v17.mjs?v=17";
 import {HYMT} from "../engine/hymt-config.mjs?v=18";
-import {precisionWarnings} from "../engine/precision-v18.mjs?v=18";
+import {precisionWarnings} from "../engine/precision-v18.mjs?v=18.1";
 import {glossaryHints} from "../../data/ruwo-glossary-v18.mjs?v=18";
 const $=id=>document.getElementById(id),native=createNativeTranslator();
 let busy=false,generation=0,rows=[],batchScope="",controller=null,gpu=false;
