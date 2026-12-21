@@ -6,11 +6,12 @@
 <title>루워 | Hy-MT2 검증실</title>
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/engine-lab.css">
-<script type="module" src="../../js/pages/hymt-lab.js?v=20"></script>
+<script type="module" src="../../js/pages/hymt-lab.js?v=21"></script>
 </head>
 <body><main class="lab">
 <header><a href="../../"><img src="../../assets/logo/primary.svg" alt="루워 홈" width="112" height="25"></a><p class="status">개발 전용 · 자동 채택 금지</p></header>
 <h1>Hy-MT2 번역 검증실</h1>
+<p id="lab-version" class="status" role="status">v21 · 초기화 중…</p>
 <p>Tencent Hy-MT2 1.8B의 브라우저 WebGPU 변환본과 기존 Chrome 루워 엔진, 기본 모델 및 용어 지정 모델을 비교합니다. 용어 후보는 자동 채택하지 않습니다.</p>
 <section class="lab-card" aria-labelledby="setup-title"><h2 id="setup-title">모델 준비</h2>
 <p>Hy-MT2 최초 다운로드는 약 1.1~1.3GB의 모델 및 별도 런타임입니다. WebGPU 및 충분한 메모리가 필요합니다. 다운로드와 기기 자원을 사용하지만 과금 API는 호출하지 않습니다. 외부 라이브러리와 모델은 아직 브라우저 추론 및 개인정보 처리를 검증하지 않았으므로 기밀을 입력하지 마세요.</p>
@@ -26,10 +27,10 @@
 <label for="direction">번역 방향</label><select id="direction" class="field"><option value="ko">한국어 → 중국어</option><option value="zh-Hans">중국어 → 한국어</option></select>
 <label for="text">원문 (최대 200자)</label><textarea id="text" class="field" rows="4" autocomplete="off" spellcheck="false"></textarea>
 <fieldset class="lab-card"><legend>비교 엔진 (단일·일괄 공통)</legend>
-<label class="lab-consent"><input type="checkbox" id="mode-native" checked> 기존 Chrome + 루워</label><label class="lab-consent"><input type="checkbox" id="mode-hy" checked> Hy-MT2 기본</label>
+<label class="lab-consent"><input type="checkbox" id="mode-native" checked> 기존 Chrome + 루워</label><label class="lab-consent"><input type="checkbox" id="mode-hy"> Hy-MT2 기본</label>
 <label class="lab-consent"><input type="checkbox" id="mode-glossary"> Hy-MT2 + 실무 용어 v18 (실험)</label>
 <label class="lab-consent"><input type="checkbox" id="mode-v19"> Hy-MT2 + 확장 용어 v19 (실험)</label>
-<label class="lab-consent"><input type="checkbox" id="mode-v20" checked> Hy-MT2 + 문맥·확장 용어 v20 (실험)</label>
+<label class="lab-consent"><input type="checkbox" id="mode-v20"> Hy-MT2 + 문맥·확장 용어 v20 (실험)</label>
 </fieldset>
 <div class="lab-actions"><button class="button button--primary" id="single" disabled>비교 번역</button></div>
 <div class="lab-comparison"><article class="lab-result"><h3>Chrome + 루워</h3><p class="lab-output" id="native-output" aria-live="polite"></p></article><article class="lab-result"><h3>Hy-MT2 (검증용)</h3><p class="lab-output" id="hy-output" aria-live="polite"></p></article><article class="lab-result"><h3>Hy-MT2 + 실무 용어 (v18)</h3><p class="lab-output" id="glossary-output" aria-live="polite"></p></article><article class="lab-result"><h3>Hy-MT2 + 확장 사전 (v19)</h3><p class="lab-output" id="v19-output" aria-live="polite"></p></article><article class="lab-result"><h3>Hy-MT2 + 문맥·확장 용어 (v20)</h3><p class="lab-output" id="v20-output" aria-live="polite"></p></article></div><p id="advice" class="lab-status" role="status"></p>

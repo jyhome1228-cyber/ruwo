@@ -14,7 +14,13 @@ import {contextWarningsV20} from "../engine/context-v20.mjs?v=20";
 const $=id=>document.getElementById(id),native=createNativeTranslator();
 let busy=false,generation=0,rows=[],batchScope="",controller=null,gpu=false;
 const pair=()=>({source:$("direction").value,target:$("direction").value==="ko"?"zh-Hans":"ko"});
-const selected=()=>[...($("mode-native").checked?["chrome"]:[]),...($("mode-hy").checked?["hymt"]:[]),...($("mode-glossary").checked?["hymt-glossary"]:[]),...($("mode-v19").checked?["hymt-v19"]:[]),...($("mode-v20").checked?["hymt-v20"]:[])];
+// HTML and JS files can be cached independently. Only bind modes present in the active HTML.
+const modeDefinitions=[["chrome","mode-native","native-output"],["hymt","mode-hy","hy-output"],["hymt-glossary","mode-glossary","glossary-output"],["hymt-v19","mode-v19","v19-output"],["hymt-v20","mode-v20","v20-output"]];
+const modes=modeDefinitions.filter(([,control,output])=>$(control)&&$(output));
+const selected=()=>modes.filter(([,control])=>$(control).checked).map(([mode])=>mode);
+const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+const setExperimentalDisabled=()=>{for(const [mode,id] of modes){$(id).disabled=busy||(mode==="chrome"?!native.supported:!gpu);}};
+
 const bothNative=()=>native.ready("ko","zh-Hans")&&native.ready("zh-Hans","ko");
 const loader=createModelLoader({workerFactory:()=>new Worker(new URL("../engine/hymt-worker.js?v=20",import.meta.url),{type:"module"}),
  onState:s=>{
@@ -27,25 +33,27 @@ function render(){
  const loading=loader.status==="loading",ready=loader.status==="ready",valid=$("text").value.trim()&&Array.from($("text").value).length<=200;
  $("hy-load").disabled=busy||!gpu||!$("hy-consent").checked||loading||ready;
  $("hy-stop").disabled=!busy&&!loading&&!ready;
- $("hy-consent").disabled=busy||loading||ready;
+ $("hy-consent").disabled=!gpu||busy||loading||ready;
  for(const [id,s,t] of [["prepare-ko","ko","zh-Hans"],["prepare-zh","zh-Hans","ko"]])$(id).disabled=busy||!native.supported||!$("native-consent").checked||native.ready(s,t);
  $("native-consent").disabled=busy;
  $("single").disabled=busy||!valid||!selected().length||selected().some(m=>m!=="chrome"?!ready:!$("native-consent").checked||!native.ready(pair().source,pair().target));
  $("batch").disabled=busy||!selected().length||selected().some(m=>m!=="chrome"?!ready:!$("native-consent").checked||!bothNative());
  $("export").disabled=busy||!rows.length;
  for(const id of ["direction","text","scope"])$(id).disabled=busy;
- $("mode-native").disabled=busy||!native.supported;for(const id of ["mode-hy","mode-glossary","mode-v19","mode-v20"])$(id).disabled=busy||!gpu;
+ setExperimentalDisabled();
 }
 async function checkGpu(){
- try{const a=await navigator.gpu?.requestAdapter();gpu=!!a;$("gpu-status").textContent=gpu?"WebGPU 어댑터 확인 — 실제 모델 실행은 별도 검증 필요":"이 브라우저에서 WebGPU를 사용할 수 없습니다. 다운로드는 시작하지 않습니다.";}
- catch{$("gpu-status").textContent="WebGPU 확인 실패";}
- if(!gpu)for(const id of ["mode-hy","mode-glossary","mode-v19","mode-v20"])$(id).checked=false;
- if(!native.supported){$("mode-native").checked=false;$("native-status").textContent="이 브라우저는 Chrome 내장 번역을 지원하지 않습니다.";}
- render();
+ // Native must remain independently usable even when GPU probing never settles.
+ let timer;
+ try{
+  const a=await Promise.race([Promise.resolve(navigator.gpu?.requestAdapter()),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000);})]);
+  gpu=!!a;setText("gpu-status",gpu?"WebGPU 어댑터 확인 — 실험 모델을 선택할 수 있습니다.":"이 브라우저에서 WebGPU를 사용할 수 없습니다. 다운로드는 시작하지 않습니다.");
+ }catch{setText("gpu-status","WebGPU 확인 실패 — Chrome 번역은 별도로 이용할 수 있습니다.");}
+ finally{clearTimeout(timer);render();}
 }
 function stop(){generation++;controller?.abort();controller=null;loader.cancel();native.reset();busy=false;$("native-status").textContent="Chrome 준비 전";$("batch-status").textContent=rows.length?"중단됨 · "+rows.length+"개 결과 유지":"실행 전";render();}
-for(const id of ["hy-consent","native-consent","direction","text","scope","mode-native","mode-hy","mode-glossary","mode-v19","mode-v20"])$(id).addEventListener(id==="text"?"input":"change",()=>{
- if(id==="text"||id==="direction"){$("advice").textContent="";$("native-output").textContent=$("hy-output").textContent=$("glossary-output").textContent=$("v19-output").textContent=$("v20-output").textContent="실행 전";}
+for(const id of ["hy-consent","native-consent","direction","text","scope",...modes.map(([,id])=>id)])$(id).addEventListener(id==="text"?"input":"change",()=>{
+ if(id==="text"||id==="direction"){setText("advice","");for(const [, ,out] of modes)setText(out,"실행 전");}
  render();
 });
 $("hy-load").addEventListener("click",()=>loader.load($("hy-consent").checked));
@@ -63,9 +71,9 @@ async function translate(c,mode,signal){
 }
 $("single").addEventListener("click",async()=>{
  const run=++generation;busy=true;controller=new AbortController();const signal=controller.signal,c={text:$("text").value,...pair()};render();
- const ids=[["chrome","native-output"],["hymt","hy-output"],["hymt-glossary","glossary-output"],["hymt-v19","v19-output"],["hymt-v20","v20-output"]],modes=selected();for(const [m,id] of ids)$(id).textContent=modes.includes(m)?"실행 중…":"선택 안 함";$("advice").textContent="";const results=[];
- try{for(const [m,id] of ids.filter(([m])=>modes.includes(m)))try{const r=await translate(c,m,signal);if(run!==generation)return;results.push({mode:m,status:"ok",output:r.text,warnings:r.warnings||[]});$(id).textContent=r.text+"\n("+Math.round(r.ms)+"ms)"+(r.warnings?.length?"\n검토: "+r.warnings.join(", "):"");}catch(e){if(run===generation)$(id).textContent="실행 실패: "+String(e.message||e);}}
- finally{if(run===generation){$("advice").textContent=engineAdvice(results).reason;busy=false;controller=null;render();}}
+ const ids=modes.map(([mode,,out])=>[mode,out]),chosen=selected();for(const [m,id] of ids)setText(id,chosen.includes(m)?"실행 중…":"선택 안 함");setText("advice","");const results=[];
+ try{for(const [m,id] of ids.filter(([m])=>chosen.includes(m)))try{const r=await translate(c,m,signal);if(run!==generation)return;results.push({mode:m,status:"ok",output:r.text,warnings:r.warnings||[]});$(id).textContent=r.text+"\n("+Math.round(r.ms)+"ms)"+(r.warnings?.length?"\n검토: "+r.warnings.join(", "):"");}catch(e){if(run===generation)$(id).textContent="실행 실패: "+String(e.message||e);}}
+ finally{if(run===generation){setText("advice",engineAdvice(results).reason);busy=false;controller=null;render();}}
 });
 const contextIds=["V17-01-02-K","V17-04-02-Z","V17-01-03-Z","V17-02-03-K","V17-04-03-K","V17-06-03-Z","V17-08-03-K","V17-10-03-Z"];
 const scopeCases=scope=>scope==="context8"?contextIds.map(id=>HOLDOUT_V17.find(c=>c.id===id)):scope==="all"?[...PRACTICAL_CASES,...HOLDOUT_V17]:scope==="independent10"?HOLDOUT_V17.filter(c=>{const m=c.id.match(/^V17-(\d+)-02-([KZ])$/);return m&&m[2]===(Number(m[1])%2?"K":"Z");}):scope==="practical"?PRACTICAL_CASES:scope==="fresh"?HOLDOUT_V17:HOLDOUT_V17.filter(c=>c.id.endsWith("-01-K")||c.id.endsWith("-01-Z")).slice(0,10);
@@ -80,5 +88,8 @@ $("batch").addEventListener("click",async()=>{
  try{await runBenchmark({cases,modes,isCurrent:()=>run===generation,translate:(c,m)=>translate(c,m,signal),onRow:(row,n)=>{rows.push(row);appendRow(row);$("batch-progress").value=n;$("batch-status").textContent=n+" / "+$("batch-progress").max+" 실행";}});if(run===generation){const summary=modes.map(m=>{const rs=rows.filter(r=>r.mode===m),ok=rs.filter(r=>r.status==="ok"),timing=latencySummary(ok.map(r=>r.ms));return m+": 성공 "+ok.length+"/"+rs.length+(timing?", 평균 "+timing.mean+"ms, P95 "+timing.p95+"ms":"");});$("batch-status").textContent="실행 완료 · "+summary.join(" | ");}}
  finally{if(run===generation){busy=false;controller=null;render();}}
 });
-$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v20-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-window.addEventListener("pagehide",stop);render();checkGpu();
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v21-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+// Chrome-only default, even if an older HTML still had experimental choices preselected.
+for(const [mode,id] of modes){$(id).checked=mode==="chrome"&&native.supported;}
+if(!native.supported)setText("native-status","이 브라우저는 Chrome 내장 번역을 지원하지 않습니다.");
+window.addEventListener("pagehide",stop);render();setText("lab-version","v21 · 초기화 완료");checkGpu();
