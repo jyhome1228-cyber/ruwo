@@ -1,0 +1,379 @@
+{
+  "createdAt": "2026-12-21T04:35:26.072525+00:00",
+  "engine": "Tencent Hy-MT2 1.8B Q4_K_M CPU v20",
+  "runtime": "0.3.38",
+  "scope": "context8",
+  "expected": 16,
+  "model_sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+  "threads": 6,
+  "load_ms": 4655.8,
+  "generation": {
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "max_tokens": 512,
+    "n_ctx": 1024
+  },
+  "rows": [
+    {
+      "id": "V17-01-02-K",
+      "category": "업무·승인",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "결재는 완료됐지만 아직 결제하지 않았습니다.",
+      "reference": "审批已完成，但尚未付款。",
+      "hints": [
+        {
+          "id": "approval-contrast",
+          "from": "결재",
+          "to": "审批"
+        },
+        {
+          "id": "payment-contrast",
+          "from": "결제",
+          "to": "付款"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "交易已经完成，但还没有进行支付。",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 6373.7,
+      "review_note": "결재를 거래로 오역",
+      "warnings": [
+        "업무 의미 확인: 결재와 결제 구분"
+      ]
+    },
+    {
+      "id": "V17-01-02-K",
+      "category": "업무·승인",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "결재는 완료됐지만 아직 결제하지 않았습니다.",
+      "reference": "审批已完成，但尚未付款。",
+      "hints": [
+        {
+          "id": "approval-contrast",
+          "from": "결재",
+          "to": "审批"
+        },
+        {
+          "id": "payment-contrast",
+          "from": "결제",
+          "to": "付款"
+        }
+      ],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "审批已经完成，但尚未进行付款。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 7595.4,
+      "review_note": "결재/결제 구분 및 미완료 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-02-Z",
+      "category": "구매·생산",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "未获样品批准，不开始量产。",
+      "reference": "샘플 승인이 없으면 대량 생산을 시작하지 않습니다.",
+      "hints": [
+        {
+          "id": "conditional-approval",
+          "from": "未获样品批准",
+          "to": "샘플 승인을 받지 못한 경우"
+        },
+        {
+          "id": "mass-production",
+          "from": "量产",
+          "to": "대량 생산"
+        }
+      ],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "샘플 승인을 받지 못한 경우, 대량 생산을 시작하지 않습니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 11108.8,
+      "review_note": "조건과 생산 미개시 의미 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-02-Z",
+      "category": "구매·생산",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "未获样品批准，不开始量产。",
+      "reference": "샘플 승인이 없으면 대량 생산을 시작하지 않습니다.",
+      "hints": [
+        {
+          "id": "conditional-approval",
+          "from": "未获样品批准",
+          "to": "샘플 승인을 받지 못한 경우"
+        },
+        {
+          "id": "mass-production",
+          "from": "量产",
+          "to": "대량 생산"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "샘플 승인이 받지 못했으므로 대량 생산을 시작하지 않습니다.",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 10743.5,
+      "review_note": "승인 없으면 생산하지 않는 조건을 미승인 사실·인과로 변경, 문법 오류",
+      "warnings": [
+        "조건 관계 확인: 조건과 단정·인과 구분"
+      ]
+    },
+    {
+      "id": "V17-01-03-Z",
+      "category": "업무·승인",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "负责人回来后，请重新审核修改方案。",
+      "reference": "담당자가 돌아오면 수정안을 다시 검토해 주세요.",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "담당자가 돌아오면, 수정 방안을 다시 검토해 주세요.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 8443.4,
+      "review_note": "담당자 복귀 후 재검토 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-01-03-Z",
+      "category": "업무·승인",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "负责人回来后，请重新审核修改方案。",
+      "reference": "담당자가 돌아오면 수정안을 다시 검토해 주세요.",
+      "hints": [],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "담당자가 돌아온 후, 수정안을 다시 검토해 주세요.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 8186.1,
+      "review_note": "복귀 후 수정안 재검토 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-02-03-K",
+      "category": "가격·결제",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "선급금 25%를 제외한 잔액은 검수 후 지급합니다.",
+      "reference": "扣除25%的预付款后，余款于验收后支付。",
+      "hints": [
+        {
+          "id": "advance-payment",
+          "from": "선급금",
+          "to": "预付款"
+        }
+      ],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "扣除预付款25%后的余额将在验收后支付。",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 9392.4,
+      "review_note": "预付款25% 어순이 선급금의 25%로 읽힐 가능성; 검수 후 지급 의미 유지",
+      "warnings": []
+    },
+    {
+      "id": "V17-02-03-K",
+      "category": "가격·결제",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "선급금 25%를 제외한 잔액은 검수 후 지급합니다.",
+      "reference": "扣除25%的预付款后，余款于验收后支付。",
+      "hints": [
+        {
+          "id": "advance-payment",
+          "from": "선급금",
+          "to": "预付款"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "扣除25%的预付款后，剩余金额将在验收完成后支付。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 8138.3,
+      "review_note": "선급금 25% 제외 및 검수 후 지급 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-03-K",
+      "category": "구매·생산",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "양산 일정과 시제품 제작 일정을 나누어 보내 주세요.",
+      "reference": "请分别发送量产日程和样品制作日程。",
+      "hints": [
+        {
+          "id": "prototype",
+          "from": "시제품",
+          "to": "原型样品"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "请将批量生产计划和原型制作计划分开发送给我。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 6937.3,
+      "review_note": "양산·시제품 제작 일정 분리 전달 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-03-K",
+      "category": "구매·생산",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "양산 일정과 시제품 제작 일정을 나누어 보내 주세요.",
+      "reference": "请分别发送量产日程和样品制作日程。",
+      "hints": [
+        {
+          "id": "prototype",
+          "from": "시제품",
+          "to": "原型样品"
+        }
+      ],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "请将批量生产安排与原型样品制作安排分开发送。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 7732.9,
+      "review_note": "양산·시제품 제작 일정 분리 전달 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-06-03-Z",
+      "category": "계약·조건",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "解除合同须提前45天通知对方。",
+      "reference": "계약 해지는 상대방에게 45일 전에 통지해야 합니다.",
+      "hints": [
+        {
+          "id": "contract-termination",
+          "from": "解除合同",
+          "to": "계약 해지"
+        }
+      ],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "계약 해지를 하려면 상대방에게 45일 전에 통지해야 합니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 12245.6,
+      "review_note": "계약 해지 및 45일 전 통지 의무 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-06-03-Z",
+      "category": "계약·조건",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "解除合同须提前45天通知对方。",
+      "reference": "계약 해지는 상대방에게 45일 전에 통지해야 합니다.",
+      "hints": [
+        {
+          "id": "contract-termination",
+          "from": "解除合同",
+          "to": "계약 해지"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "계약 해지를 하려면 상대방에게 45일 전에 통지해야 합니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 10788.1,
+      "review_note": "계약 해지 및 45일 전 통지 의무 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-08-03-K",
+      "category": "일상·이동",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "어제는 비가 왔지만 오늘은 우산을 챙기지 않았습니다.",
+      "reference": "昨天虽然下雨，但今天我没有带伞。",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "昨天下过雨，但今天没有带伞。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 5823.2,
+      "review_note": "대조와 오늘 우산 미지참 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-08-03-K",
+      "category": "일상·이동",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "어제는 비가 왔지만 오늘은 우산을 챙기지 않았습니다.",
+      "reference": "昨天虽然下雨，但今天我没有带伞。",
+      "hints": [],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "昨天下过雨，但今天没有带伞。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 7781,
+      "review_note": "동일 의미 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-10-03-Z",
+      "category": "복합·부정·주체",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "即使负责人变更，此前的请求也由我负责处理完毕。",
+      "reference": "담당자가 바뀌더라도 이전 요청 건은 제가 책임지고 마무리하겠습니다.",
+      "hints": [],
+      "mode": "context-v20",
+      "status": "ok",
+      "output": "담당자가 바뀌어도, 이전의 요청은 제가 처리합니다.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 9758.2,
+      "review_note": "처리 완료 약속 누락",
+      "warnings": [
+        "완료 관계 확인: 처리와 완료 구분"
+      ]
+    },
+    {
+      "id": "V17-10-03-Z",
+      "category": "복합·부정·주체",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "即使负责人变更，此前的请求也由我负责处理完毕。",
+      "reference": "담당자가 바뀌더라도 이전 요청 건은 제가 책임지고 마무리하겠습니다.",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "담당자가 바뀌어도, 이전의 요청은 제가 처리합니다.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 10113.2,
+      "review_note": "담당자 변경에도 본인이 처리한다는 뜻은 보존, 처리 완료 약속 약화",
+      "warnings": [
+        "완료 관계 확인: 처리와 완료 구분"
+      ]
+    }
+  ],
+  "review_method": "AI 비블라인드 정성 판정. v19 오류 재현 2문장 및 이전 실제 추론 미사용 6문장. 일반 정확도 추정 불가."
+}

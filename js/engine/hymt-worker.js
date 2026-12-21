@@ -1,4 +1,4 @@
-import {HYMT,hymtMessages,hymtOutput} from "./hymt-config.mjs?v=19";
+import {HYMT,hymtMessages,hymtOutput} from "./hymt-config.mjs?v=20";
 let generator=null,loading=false,busy=false;
 const progress=p=>{if(p.status==="progress")self.postMessage({type:"progress",file:String(p.file??""),loaded:Number(p.loaded)||0,total:Number(p.total)||0});};
 self.addEventListener("message",async({data})=>{

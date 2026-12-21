@@ -5,6 +5,8 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
+v20: 실무 용어 210개, 부정·조건·의무·시간·완료·요청 말투 경고, 문맥 지정 Hy-MT2 실험 비교. [v20 검수 기록](docs/qa/2026-12-21-v20-engine-review.md).
+
 v19: 실무 용어 112개(실험 후보), 불가능한 재번역 호출 사전 차단, 전체 280문장 실행 옵션과 선택 기반 검증실, 결재/결제 의미 경고. [v19 검수 기록](docs/qa/2026-12-21-v19-engine-review.md).
 
 v18: 실무 용어 14개 및 수량·단위 연결 검토, 제한적 제품 개수 보정, Hy-MT2 용어 지정 비교 후보. 기존 UI·무료 방식 유지. [v18 검수 기록](docs/qa/2026-12-21-v18-engine-review.md).
