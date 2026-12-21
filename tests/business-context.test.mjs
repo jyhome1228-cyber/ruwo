@@ -1,11 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {businessWarnings,contextualSource,contextCandidate} from '../js/engine/business-context.mjs';
 import {translateWithQuality} from '../js/engine/translation-pipeline.mjs';
-test('observed high-impact wrong translations generate warning only',async()=>{
+test('observed high-impact wrong translations are guarded and now corrected by v22',async()=>{
  const text='부장님께서 외근 중이시니 결재는 내일 오전에 다시 요청해 주세요.';
  const raw='经理失业了，所以请明天早上再次要求付款。';
  const q=await translateWithQuality({text,source:'ko',target:'zh-Hans',translate:async()=>raw});
- assert.equal(q.text,raw);assert.equal(q.warnings.filter(x=>x.startsWith('실무 의미')).length,2);
+ assert.equal(businessWarnings({text,source:'ko',output:raw}).length,2);assert.equal(q.raw,raw);assert.equal(q.text,'经理正在外出办公，所以请明天早上再次请求审批。');assert.equal(q.warnings.filter(x=>x.startsWith('실무 의미')).length,0);
 });
 test('approval distinguished from payment; no false trigger on purchase payment',()=>{
  assert.deepEqual(businessWarnings({text:'회사 결제 요청입니다.',source:'ko',output:'公司付款申请。'}),[]);

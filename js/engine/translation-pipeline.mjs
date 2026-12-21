@@ -6,14 +6,17 @@ import {verifiedQuestionRecovery,canAttemptQuestionRecovery} from "./segmented-n
 import {businessWarnings} from "./business-context.mjs?v=16";
 import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=19";
 import {contextWarningsV20} from "./context-v20.mjs?v=20";
-export const PIPELINE_VERSION="ruwo-pipeline-9";
+import {repairBusinessV22,businessRepairWarningsV22} from "./business-repair-v22.mjs?v=22";
+export const PIPELINE_VERSION="ruwo-pipeline-10";
 const questions=t=>(t.match(/[?？]/g)||[]).length;
 const quoted=t=>/["“”‘’「」『』]/u.test(t);
 async function translateBaseline({text,source,target,signal,translate,onRetry=()=>{}}){
  const check=()=>{if(signal?.aborted)throw new DOMException("취소됨","AbortError");};
  const request={text,source,target,signal};
  check();const raw=await translate(request);check();
- const base=improveTranslation({text,source,raw});
+ const repaired=repairBusinessV22({text,source,output:raw});
+ const quality=improveTranslation({text,source,raw:repaired.text});
+ const base={...quality,raw,changes:[...repaired.changes,...quality.changes]};
  const missingQuestions=questions(text)>questions(base.text);
  const warnings=[...base.warnings,...(missingQuestions?["질문 문장 누락 또는 문장부호 확인"]:[])];
  const original={...base,warnings,pipelineVersion:PIPELINE_VERSION,retry:null};
@@ -50,5 +53,5 @@ async function translateBaseline({text,source,target,signal,translate,onRetry=()
 export async function translateWithQuality(request){
  const result=await translateBaseline(request);
  const corrected=correctProductSubset({text:request.text,source:request.source,output:result.text});
- return {...result,text:corrected.text,changes:[...result.changes,...corrected.changes],warnings:[...new Set([...result.warnings,...businessWarnings({text:request.text,source:request.source,output:corrected.text}),...precisionWarnings({text:request.text,source:request.source,output:corrected.text}),...contextWarningsV20({text:request.text,source:request.source,output:corrected.text})])]};
+ return {...result,text:corrected.text,changes:[...result.changes,...corrected.changes],warnings:[...new Set([...result.warnings,...businessWarnings({text:request.text,source:request.source,output:corrected.text}),...precisionWarnings({text:request.text,source:request.source,output:corrected.text}),...contextWarningsV20({text:request.text,source:request.source,output:corrected.text}),...businessRepairWarningsV22({text:request.text,source:request.source,output:corrected.text})])]};
 }

@@ -1,6 +1,6 @@
 import {createModelLoader} from "../engine/model-loader.mjs?v=20";
 import {createNativeTranslator} from "../engine/native-translator.mjs?v=151";
-import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=20";
+import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=22";
 import {runBenchmark,latencySummary} from "../engine/benchmark.mjs?v=151";
 import {PRACTICAL_CASES} from "../../data/practical-cases.mjs?v=1";
 import {HOLDOUT_V17} from "../../data/holdout-v17.mjs?v=17";
@@ -88,8 +88,8 @@ $("batch").addEventListener("click",async()=>{
  try{await runBenchmark({cases,modes,isCurrent:()=>run===generation,translate:(c,m)=>translate(c,m,signal),onRow:(row,n)=>{rows.push(row);appendRow(row);$("batch-progress").value=n;$("batch-status").textContent=n+" / "+$("batch-progress").max+" 실행";}});if(run===generation){const summary=modes.map(m=>{const rs=rows.filter(r=>r.mode===m),ok=rs.filter(r=>r.status==="ok"),timing=latencySummary(ok.map(r=>r.ms));return m+": 성공 "+ok.length+"/"+rs.length+(timing?", 평균 "+timing.mean+"ms, P95 "+timing.p95+"ms":"");});$("batch-status").textContent="실행 완료 · "+summary.join(" | ");}}
  finally{if(run===generation){busy=false;controller=null;render();}}
 });
-$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v21-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v22-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 // Chrome-only default, even if an older HTML still had experimental choices preselected.
 for(const [mode,id] of modes){$(id).checked=mode==="chrome"&&native.supported;}
 if(!native.supported)setText("native-status","이 브라우저는 Chrome 내장 번역을 지원하지 않습니다.");
-window.addEventListener("pagehide",stop);render();setText("lab-version","v21 · 초기화 완료");checkGpu();
+window.addEventListener("pagehide",stop);render();setText("lab-version","v22 · 초기화 완료");checkGpu();
