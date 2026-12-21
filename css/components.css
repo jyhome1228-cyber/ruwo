@@ -1,0 +1,12 @@
+/* Opt-in provisional controls; no UI or functionality is implied. */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-min); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; cursor: pointer; transition: background-color var(--transition-fast), border-color var(--transition-fast); }
+.button--primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+@media (hover: hover) { .button:not(:disabled):not([aria-disabled="true"]):hover { border-color: var(--brand-teal); } .button--primary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--brand-ink); } }
+.button:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+.button:disabled, .button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.field { display: block; width: 100%; min-height: var(--control-min); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); padding: var(--space-3); }
+textarea.field { resize: vertical; }
+.field[aria-invalid="true"] { border-color: var(--color-error); }
+.field:disabled { opacity: .65; cursor: not-allowed; }
+.status { font-size: var(--text-sm); color: var(--color-muted); }
+.status--error { color: var(--color-error); }

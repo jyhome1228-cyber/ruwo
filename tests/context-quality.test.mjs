@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {improveTranslation} from "../js/engine/quality.mjs";
+const q=(text,raw,source="ko")=>improveTranslation({text,raw,source});
+test("stock notice variations",()=>assert.equal(q("재고가 입고되면 문자로 안내합니다","当库存有库存时，我们将通过短信指导您。").text,"到货后，我们将通过短信通知您。"));
+test("message not physical delivery",()=>assert.equal(q("전달한 내용이 맞나요?","交付的内容对吗？").text,"转达的内容对吗？"));
+test("physical delivery preserved",()=>assert.equal(q("납품한 내용이 맞나요?","交付的内容对吗？").text,"交付的内容对吗？"));
+test("MOQ",()=>assert.equal(q("최소 주문 수량을 문의드립니다.","请询问您是否可以调整最小订单数量。").text,"请问是否可以调整最低起订量。"));
+test("multi sentence conservative",()=>assert.equal(q("문자로 안내합니다. 교육도 합니다.","通过短信指导您。通过短信指导您。").text,"通过短信指导您。通过短信指导您。"));
+test("return policy",()=>assert.equal(q("拆封后不便退货。","반품하기가 불편합니다.","zh-Hans").text,"반품이 어렵습니다."));
+test("deadline warning",()=>assert.ok(q("오후까지 회신 부탁드립니다.","请在下午回复。").warnings.includes("회신 마감 시점 확인")));
+test("deadline preserved",()=>assert.ok(!q("오후까지 회신 부탁드립니다.","请于下午前回复。").warnings.includes("회신 마감 시점 확인")));
+test("walk warning",()=>assert.ok(q("走到车站需要多久？","역까지 얼마나 걸립니까?","zh-Hans").warnings.length));
+test("walk preserved",()=>assert.deepEqual(q("步行到车站需要多久？","역까지 걸어서 얼마나 걸립니까?","zh-Hans").warnings,[]));
+test("correct output unchanged",()=>assert.equal(q("재고가 들어오면 문자로 안내합니다.","到货后会通过短信通知您。").text,"到货后会通过短信通知您。"));
+test("quoted context unchanged",()=>assert.equal(q("‘전달한 내용’이라고 적어 주세요. \"交付的内容\"","交付的内容").text,"交付的内容"));
+test("unrelated second sentence stays unchanged",()=>assert.equal(q("문자로 안내합니다. 다른 교육도 합니다.","通知您。通过短信指导您。").text,"通知您。通过短信指导您。"));

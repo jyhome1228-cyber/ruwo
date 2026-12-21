@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {CASES} from "../data/benchmark-cases.mjs";import {HOLDOUT_CASES} from "../data/holdout-cases.mjs";
+test("new evaluation set has 30 unique inputs and no exact training overlap",()=>{assert.equal(HOLDOUT_CASES.length,30);assert.equal(new Set(HOLDOUT_CASES.map(c=>c.id)).size,30);assert.ok(HOLDOUT_CASES.every(c=>!CASES.some(p=>p.text===c.text)&&Array.from(c.text).length<=200));});
+test("five categories and both directions balanced",()=>{for(const category of new Set(CASES.map(c=>c.category)))for(const source of ["ko","zh-Hans"])assert.equal(HOLDOUT_CASES.filter(c=>c.category===category&&c.source===source).length,3);});

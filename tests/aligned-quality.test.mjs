@@ -1,0 +1,18 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {improveTranslation} from "../js/engine/quality.mjs";
+import {alignedQuality} from "../js/engine/aligned-quality.mjs";
+const q=(text,output,source="ko")=>alignedQuality({text,source,output});
+test("whether aligns matching semantic role",()=>assert.equal(q("내일 방문 여부를 알려 주세요.","如果您访问，请告诉我。").text,"请告诉我您是否访问。"));
+test("conditional remains conditional",()=>assert.equal(q("방문하시면 알려 주세요.","如果您访问，请告诉我。").changes.length,0));
+test("different actions do not align",()=>assert.equal(q("방문 여부를 알려 주세요.","如果您参加，请告诉我。").changes.length,0));
+test("genuine legal liability not changed",()=>assert.equal(q("这次事故由谁负责？","이번 사고는 누구에게 책임이 있습니까?","zh-Hans").changes.length,0));
+test("cost bearer in aligned question",()=>assert.equal(q("手续费由谁承担？","수수료는 누구에게 책임이 있습니까?","zh-Hans").text,"수수료는 누가 부담합니까?"));
+test("sending not public posting",()=>assert.equal(q("能否发送修订版？","개정판을 게시할 수 있습니까?","zh-Hans").text,"개정판을 보내 주실 수 있습니까?"));
+test("public posting preserved",()=>assert.equal(q("能否发布修改后的版本？","수정된 버전을 게시할 수 있습니까?","zh-Hans").changes.length,0));
+test("quoted text not revised",()=>assert.equal(q("“手续费由谁承担？”","수수료는 누구에게 책임이 있습니까?","zh-Hans").changes.length,0));
+test("revised document glossary",()=>assert.equal(improveTranslation({text:"수정본을 전달해 주세요.",source:"ko",raw:"请发送修改。"}).text,"请发送修改后的版本。"));
+test("mass production term",()=>assert.equal(improveTranslation({text:"양산 일정을 확인해 주세요.",source:"ko",raw:"请确认大规模生产时间。"}).text,"请确认量产时间。"));
+test("city name preserved",()=>assert.equal(improveTranslation({text:"양산시의 일정을 확인해 주세요.",source:"ko",raw:"请确认梁山市的日程。"}).text,"请确认梁山市的日程。"));
+test("valid revised-document synonyms do not warn",()=>assert.deepEqual(improveTranslation({text:"能否发送修改后的版本？",source:"zh-Hans",raw:"수정된 버전을 보내 주실 수 있습니까?"}).warnings,[]));
+test("valid production synonyms do not warn",()=>assert.deepEqual(improveTranslation({text:"样品确认后才能开始量产。",source:"zh-Hans",raw:"대량 생산은 샘플이 확인된 후에만 시작할 수 있습니다."}).warnings,[]));

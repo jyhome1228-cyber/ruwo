@@ -1,0 +1,42 @@
+/* S06 review draft: page-specific styles; shared shell and brand tokens unchanged. */
+.translation-page { padding-block: clamp(var(--space-8), 6vw, 4.5rem) var(--space-12); }
+.translation-intro { margin-block-end: var(--space-8); }
+.translation-intro h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -.035em; margin-block-end: var(--space-2); }
+.translation-intro p { color: var(--color-muted); margin: 0; }
+.translator { --panel-min: 17rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.translator__languages { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-block-end: 1px solid var(--brand-soft); }
+.translator__language { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); min-width: 0; }
+.translator__language:last-child { justify-content: flex-end; }
+.translator__language strong { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+.translator__label, .translator__language-name { font-size: var(--text-xs); color: var(--color-muted); }
+.translator__swap { width: var(--control-min); padding: 0; }
+.translator__panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.translator__panel { display: flex; flex-direction: column; min-width: 0; min-height: var(--panel-min); padding: var(--space-6); gap: var(--space-4); }
+.translator__panel--target { background: var(--brand-base); border-inline-start: 1px solid var(--brand-soft); }
+.translator__panel textarea, .translator__output { flex: 1 0 auto; min-height: 12rem; font-size: var(--text-translation); line-height: var(--leading-ko); overflow-wrap: anywhere; }
+.translator__panel textarea { width: 100%; border: 0; padding: 0; background: transparent; resize: vertical; }
+.translator__panel textarea::placeholder, .translator__output { color: var(--color-muted); }
+.translator__tools { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.translator__tool { background: transparent; border-color: transparent; }
+.translator__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); border-block-start: 1px solid var(--brand-soft); padding: var(--space-4) var(--space-6); }
+.translator__actions p { flex: 1 1 18rem; margin: 0; }
+.translator__submit { min-width: 8rem; }
+@media (max-width: 640px) {
+  .translation-page { padding-block-start: var(--space-8); }
+  .translator__languages { padding-inline: var(--space-4); gap: var(--space-2); }
+  .translator__language { flex-direction: column; align-items: flex-start; gap: 0; }
+  .translator__language:last-child { align-items: flex-end; }
+  .translator__panels { grid-template-columns: minmax(0,1fr); }
+  .translator__panel { min-height: 13rem; padding: var(--space-4); }
+  .translator__panel textarea, .translator__output { min-height: 8rem; }
+  .translator__panel--target { border-inline-start: 0; border-block-start: 1px solid var(--brand-soft); }
+  .translator__actions { padding: var(--space-4); }
+  .translator__submit { width: 100%; }
+}
+
+/* S07: native selects and local counter; existing panel geometry unchanged. */
+.translator__select { max-width: 100%; min-width: 0; min-height: var(--control-min); border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--color-surface); padding: var(--space-1) var(--space-2); font-weight: var(--weight-semibold); cursor: pointer; }
+.translator__select:hover:not(:disabled) { border-color: var(--color-border); }
+.translator__select:disabled { cursor: not-allowed; }
+#character-count { font-variant-numeric: tabular-nums; }
+.translator__panel textarea:lang(zh) { line-height: var(--leading-zh); }

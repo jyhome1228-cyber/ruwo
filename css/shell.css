@@ -1,0 +1,12 @@
+/* S04: provisional shared shell. Final dimensions and appearance follow S06. */
+.site-shell { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.site-shell > main { flex: 1 0 auto; }
+.site-header { background: var(--color-bg); border-block-end: 1px solid var(--brand-soft); }
+.site-header__inner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); min-height: 4rem; padding-block: var(--space-2); }
+.site-header__brand { display: inline-flex; align-items: center; min-height: var(--control-min); }
+.site-header__brand img { display: block; width: 7rem; height: auto; }
+.site-footer { border-block-start: 1px solid var(--brand-soft); }
+.site-footer__inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); font-size: var(--text-sm); color: var(--color-muted); }
+.site-footer__name { font-weight: var(--weight-medium); color: var(--color-text); }
+.skip-link { position: absolute; inset-inline-start: var(--gutter); inset-block-start: var(--space-2); transform: translateY(-200%); padding: var(--space-2) var(--space-4); background: var(--color-surface); z-index: 10; }
+.skip-link:focus { transform: none; }

@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {translateWithQuality} from "../js/engine/translation-pipeline.mjs";
+import {sourceVariant} from "../js/engine/source-normalization.mjs";
+import {createNativeTranslator} from "../js/engine/native-translator.mjs";
+const run=(text,translate)=>translateWithQuality({text,source:"zh-Hans",target:"ko",translate});
+test("source variant adopts only exact verified walking insertion",async()=>{const r=await run("走到车站需要多久？",async({text})=>text.startsWith("步行")?"역까지 걸어서 얼마나 걸립니까?":"역까지 얼마나 걸립니까?");assert.equal(r.retry.eligible,true);assert.equal(r.retry.candidate,"역까지 걸어서 얼마나 걸립니까?");assert.equal(r.text,"역까지 걸어서 얼마나 걸립니까?");assert.equal(r.retry.decision,"adopt-verified-insertion");});
+test("normal output only one inference",async()=>{let n=0;const r=await run("走到车站需要多久？",async()=>{n++;return "역까지 걸어서 얼마나 걸립니까?";});assert.equal(n,1);assert.equal(r.retry,null);});
+test("variant not applied to quotation",()=>assert.equal(sourceVariant({text:"‘走到车站需要多久？’",source:"zh-Hans",warnings:["도보 이동 의미 확인"]}),null));
+test("numeric mismatch disqualifies candidate",async()=>{const r=await run("走到2号车站需要多久？",async({text})=>text.startsWith("步行")?"3번 역까지 걸어서 얼마나 걸립니까?":"2번 역까지 얼마나 걸립니까?");assert.equal(r.retry.eligible,false);});
+test("cancel first waiter, reuse pending model",async()=>{let finish,created=0,sessionSignal;const api={create(o){created++;sessionSignal=o.signal;return new Promise(r=>finish=r);}};const e=createNativeTranslator({api}),a=new AbortController();const first=e.prepare("ko","zh-Hans",{signal:a.signal});a.abort();await assert.rejects(first,{name:"AbortError"});const next=e.prepare("ko","zh-Hans");finish({translate:async()=>"你好"});await next;assert.equal(created,1);assert.equal(sessionSignal.aborted,false);assert.equal(await e.translate({text:"안녕",source:"ko",target:"zh-Hans"}),"你好");});
+test("reset destroys late session",async()=>{let finish,signal,destroyed=0;const e=createNativeTranslator({api:{create(o){signal=o.signal;return new Promise(r=>finish=r);}}});const p=e.prepare("ko","zh-Hans");e.reset();assert.equal(signal.aborted,true);finish({destroy(){destroyed++;}});await assert.rejects(p,{name:"AbortError"});assert.equal(destroyed,1);assert.equal(e.ready("ko","zh-Hans"),false);});

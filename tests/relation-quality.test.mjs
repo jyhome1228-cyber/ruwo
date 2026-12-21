@@ -1,0 +1,15 @@
+import test from "node:test";import assert from "node:assert/strict";import {relationQuality as q} from "../js/engine/relation-quality.mjs";
+const run=(text,output,source="ko")=>q({text,output,source});
+test("postponement destination correction",()=>assert.equal(run("오늘 회의는 취소된 것이 아니라 다음 주로 연기된 것입니다.","今天的会议没有取消，但下周被推迟了。").text,"今天的会议没有取消，而是推迟到了下周。"));
+test("different destination",()=>assert.equal(run("행사는 취소된 것이 아니라 다음 달로 연기됐습니다.","活动没有取消，但下个月被推迟了。").text,"活动没有取消，而是推迟到了下个月。"));
+test("correct contrast preserved",()=>{const r=run("회의는 취소된 것이 아니라 다음 주로 연기됐습니다.","会议没有取消，而是推迟到了下周。");assert.equal(r.changes.length,0);assert.equal(r.warnings.length,0);});
+test("mismatched date not invented",()=>assert.equal(run("회의는 취소된 것이 아니라 다음 주로 연기됐습니다.","会议没有取消，但明天被推迟了。").changes.length,0));
+test("negation loss",()=>assert.ok(run("환불되지 않습니다.","可以退款。").warnings.includes("부정 또는 제한 조건 보존 확인")));
+test("reverse negation loss",()=>assert.ok(run("不会自动续期。","자동 갱신됩니다.","zh-Hans").warnings.length));
+test("condition loss",()=>assert.ok(run("수량이 500개 미만이면 단가가 달라집니다.","数量低于500，单价不同。").warnings.includes("조건과 결과의 연결 확인")));
+test("valid condition",()=>assert.equal(run("수량이 500개 미만이면 단가가 달라집니다.","如果数量不足500，单价不同。").warnings.length,0));
+test("exclusive condition loss",()=>assert.ok(run("只有付款后才发货。","결제 후 발송합니다.","zh-Hans").warnings.includes("필수 조건 및 적용 범위 확인")));
+test("explicit actor reversal",()=>assert.ok(run("저희가 검토합니다.","您可以查看。").warnings.includes("행위 주체 확인")));
+test("implicit actor not guessed",()=>assert.equal(run("검토할 수 있습니다.","您可以查看。").warnings.length,0));
+test("quoted correction blocked",()=>assert.equal(run("‘취소된 것이 아니라 다음 주로 연기’라고 말했어요.","没有取消，但下周被推迟了。").changes.length,0));
+test("lexical negatives are not sentence negation",()=>{for(const [text,output,source] of [["很抱歉给您带来不便。","불편을 드려 죄송합니다.","zh-Hans"],["不良品已确认。","불량품으로 확인됐습니다.","zh-Hans"],["잘못 입력했습니다.","输入错误了。","ko"],["不着急。","급한 건 아닙니다.","zh-Hans"],["不要加冰。","얼음을 넣지 마세요.","zh-Hans"]])assert.ok(!run(text,output,source).warnings.includes("부정 또는 제한 조건 보존 확인"));});

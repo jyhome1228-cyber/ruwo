@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>루워 | 엔진 검증실</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/pages/engine-lab.css">
+<script type="module" src="../js/pages/engine-lab.js?v=151-practical2"></script>
+</head>
+<body>
+<main class="lab">
+<header><a href="../"><img src="../assets/logo/primary.svg" alt="루워 홈" width="112" height="25"></a><p class="status">개발 전용 · 공개 번역 서비스 아님</p></header>
+<h1>번역 엔진 검증실</h1>
+<p>무료 브라우저 번역 모델의 실행 가능성을 확인하는 실험 페이지입니다. 번역 품질은 검증되지 않았습니다.</p>
+<section class="lab-card" aria-labelledby="setup-title">
+<h2 id="setup-title">1. 모델 준비</h2>
+<p>최초 실행 시 모델 가중치 약 764MB와 실행 라이브러리를 외부 정적 파일 서버에서 다운로드합니다. Wi-Fi 환경과 충분한 메모리를 권장합니다. 실행은 기기 내에서 수행하도록 설계되었으나 외부 코드의 네트워크 동작은 아직 검증되지 않았으므로 개인정보나 업무 기밀을 입력하지 마세요.</p>
+<p class="status">M2M100 418M · Q8 · WASM · 유료 API 미사용. 취소 후 일부 다운로드 캐시가 남을 수 있습니다.</p>
+<label class="lab-consent"><input id="consent" type="checkbox" disabled> 다운로드 용량과 실험 목적을 확인했습니다.</label>
+<div class="lab-actions"><button id="load" class="button button--primary" disabled>모델 준비 시작</button><button id="cancel" class="button" disabled>모델 종료 / 취소</button></div>
+<p id="model-status" role="status" class="status">모델 미실행</p>
+<progress id="progress" hidden aria-label="현재 파일 다운로드 진행률"></progress>
+<p id="file-progress" class="status"></p>
+</section>
+<section class="lab-card" aria-labelledby="translate-title">
+<h2 id="translate-title">2. 무료 엔진 비교 테스트</h2>
+<p>동일한 원문에 대해 세 가지 방식을 각각 실행합니다. Chrome 모델은 별도 다운로드가 필요할 수 있습니다.</p>
+<label for="direction">번역 방향</label>
+<select id="direction" class="field" disabled><option value="ko">한국어 → 중국어</option><option value="zh-Hans">중국어 → 한국어</option></select>
+<div class="lab-actions"><button id="sample" class="button" disabled>검증용 예문 넣기</button></div>
+<label for="input">원문 (실험용 최대 200자)</label>
+<textarea id="input" class="field" rows="4" autocomplete="off" spellcheck="false" disabled></textarea>
+<p id="count" class="status">0 / 200자</p>
+<div class="lab-actions"><button id="regression" class="button" disabled>누락 오류 사례 넣기</button></div>
+<div class="lab-comparison">
+<article class="lab-result"><h3>A. M2M100 전체 문장</h3><button id="whole-run" class="button button--primary" disabled>번역 테스트</button><div id="whole-output" class="lab-output" aria-live="polite">실행 결과가 여기에 표시됩니다.</div><p id="whole-status" role="status" class="status"></p><button id="whole-copy" class="button" disabled>결과 복사</button></article>
+<article class="lab-result"><h3>B. M2M100 문장 분리</h3><button id="split-run" class="button button--primary" disabled>번역 테스트</button><div id="split-output" class="lab-output" aria-live="polite">실행 결과가 여기에 표시됩니다.</div><p id="split-status" role="status" class="status"></p><button id="split-copy" class="button" disabled>결과 복사</button></article>
+<article class="lab-result"><h3>C. Chrome + 루워 품질 검증</h3><p id="chrome-availability" class="status" role="status">지원 여부 확인 전</p><button id="chrome-check" class="button" disabled>지원 확인</button><label class="lab-consent"><input id="chrome-consent" type="checkbox" disabled> Chrome 모델 다운로드에 동의합니다.</label><button id="chrome-run" class="button button--primary" disabled>번역 테스트</button><div id="chrome-output" class="lab-output" aria-live="polite">실행 결과가 여기에 표시됩니다.</div><p id="chrome-status" role="status" class="status"></p><button id="chrome-copy" class="button" disabled>결과 복사</button></article>
+</div>
+<p class="status">문장 분리는 완전한 의미 보존을 보장하지 않습니다. Chrome 처리 시간은 모델 준비 시간을 제외합니다.</p>
+</section>
+<section class="lab-card" aria-labelledby="batch-title">
+<h2 id="batch-title">3. 고정 문장 일괄 품질 평가</h2>
+<p>기존 90개와 새 대조·일반화 검증 20개를 구분해 평가합니다. 참조 번역은 평가용이며 실제 엔진에 전달하지 않습니다.</p>
+<label for="batch-size">평가 범위</label><select id="batch-size" class="field"><option value="10">간단 검증 10개 (분야·방향별 1개)</option><option value="60">기존 전체 60개</option><option value="holdout" selected>추가 평가 30개</option><option value="all">기존 + 추가 90개</option><option value="challenge">대조·일반화 검증 20개</option><option value="practical">실무 품질 독립 검수 80개</option><option value="generalization">신규 일반화 검증 12개</option><option value="compare">엔진 비교 신규 20개</option><option value="full">전체 110개 (90 + 20)</option></select>
+<div class="lab-consent"><input type="checkbox" id="batch-whole"><label for="batch-whole">A. 전체 문장</label></div>
+<div class="lab-consent"><input type="checkbox" id="batch-split"><label for="batch-split">B. 문장 분리</label></div>
+<div class="lab-consent"><input type="checkbox" id="batch-chrome" checked><label for="batch-chrome">C. Chrome + 루워 품질 검증</label></div>
+<div class="lab-consent"><input type="checkbox" id="batch-native-raw"><label for="batch-native-raw">D. Chrome 원본 (보정 없음)</label></div>
+<div class="lab-consent"><input type="checkbox" id="batch-native-glossary"><label for="batch-native-glossary">F. 전문 용어 보호 실험 (미채택)</label></div>
+<div class="lab-consent"><input type="checkbox" id="batch-native-split"><label for="batch-native-split">E. Chrome 문장 단위 + 보정</label></div>
+<label class="lab-consent"><input type="checkbox" id="batch-consent"> Chrome 양방향 모델 다운로드에 동의합니다.</label>
+<div class="lab-actions"><button id="prepare-ko" class="button" disabled>한→중 모델 준비</button><button id="prepare-zh" class="button" disabled>중→한 모델 준비</button></div><p id="batch-ready" class="status" role="status">양방향 모델 준비 필요</p><p class="status">C/D/E는 두 방향을 각각 직접 클릭해 준비한 후 일괄 실행합니다. A/B는 선택한 경우에만 M2M100 준비 필요. 모델 준비 시간 제외.</p>
+<div class="lab-actions"><button id="batch-run" class="button button--primary" disabled>일괄 실행</button><button id="batch-stop" class="button" disabled>일괄 중단</button><button id="batch-export" class="button" disabled>결과 JSON 저장</button></div>
+<progress id="batch-progress" value="0" max="1" aria-label="일괄 진행률"></progress><p id="batch-status" class="status" role="status">실행 전</p>
+<div id="batch-summary"></div><div id="batch-results"></div>
+<p class="status">숫자 불일치는 검토 신호이며 오역 확정이 아닙니다. 의미 누락·추가, 문법, 자연스러움, 전문 용어는 사람이 참조 및 원문과 비교 평가해야 합니다.</p>
+</section>
+<p class="status">일괄 평가 결과는 사용자가 선택할 때만 로컬 JSON 파일로 내보냅니다. 서버 저장 기능은 없습니다. 모델/외부 라이브러리 동작 및 개인정보 보호 검증은 별도입니다.</p>
+<a href="../">메인 홈페이지로 돌아가기</a>
+</main>
+</body>
+</html>
+
