@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./css/shell.css">
   <link rel="stylesheet" href="./css/pages/index.css">
   <script type="module" src="./js/common/site-shell.js"></script>
-  <script type="module" src="./js/pages/translator.js?v=24"></script>
+  <script type="module" src="./js/pages/translator.js?v=25"></script>
   <title>루워(RUWO)</title>
 </head>
 <body class="site-shell">
@@ -59,6 +59,7 @@
       <p id="local-feedback" class="visually-hidden" role="status" aria-live="polite"></p>
       <div class="translator__actions">
         <div><p id="service-status" class="status" role="status">번역기를 준비하고 있습니다. 처음 번역할 때 브라우저 언어 모델을 다운로드할 수 있습니다.</p></div>
+        <button type="button" id="fallback-cancel" class="button translator__tool" hidden>다운로드/번역 취소</button>
         <button type="button" id="translate-submit" aria-describedby="service-status" class="button button--primary translator__submit" disabled>번역하기</button>
       </div>
     </section>
