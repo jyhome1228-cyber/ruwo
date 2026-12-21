@@ -40,3 +40,7 @@
 .translator__select:disabled { cursor: not-allowed; }
 #character-count { font-variant-numeric: tabular-nums; }
 .translator__panel textarea:lang(zh) { line-height: var(--leading-zh); }
+
+.translator__tone { display:flex; align-items:center; gap:var(--space-1); color:var(--color-muted); font-size:var(--text-xs); margin-inline-start:auto; min-width:0; }
+.translator__tone[hidden] { display:none; }
+.translator__tone select { min-height:2rem; font-size:var(--text-xs); background:transparent; }

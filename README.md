@@ -5,6 +5,8 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
+v29: 검수 회화 표현 70개, 선택 가능한 말투, 세션 내 반복 번역 캐시, 모델 다운로드 경로·병렬화 최적화. [검수 기록](docs/qa/2026-12-21-v29-speed-conversation.md).
+
 v27: RUWO 자체 CPU WASM 번역(Bergamot 2.1 모델, 영어 경유), 외부 번역 API·브라우저 내장 기능 제거. 방향별 약 111MB 다운로드. [실제 추론 검수 기록](docs/qa/2026-12-21-v27-bergamot.md).
 
 v20: 실무 용어 210개, 부정·조건·의무·시간·완료·요청 말투 경고, 문맥 지정 Hy-MT2 실험 비교. [v20 검수 기록](docs/qa/2026-12-21-v20-engine-review.md).

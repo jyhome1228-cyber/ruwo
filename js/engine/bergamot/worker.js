@@ -8,7 +8,7 @@ async function loadAsset(entry){
  let cache;try{cache=await caches.open(CACHE);}catch{}
  let response;try{response=await cache?.match(url);}catch{}
  if(!response){
-  const urls=[new URL('./models/'+entry.filename,self.location.href).href,'https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/model-assets-v27/'+entry.filename,url];
+  const urls=['https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/9120b81445cc26b3a2f0dc05eca893e5a089da83/'+entry.filename,url];
   let last;
   for(const candidate of urls){
    try{const r=await fetch(candidate,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('HTTP '+r.status);response=r;break;}catch(e){last=e;}
@@ -26,11 +26,15 @@ async function loadAsset(entry){
 const CONFIG=['beam-size: 1','normalize: 1.0','word-penalty: 0','max-length-break: 128','mini-batch-words: 1024','workspace: 128','max-length-factor: 2.0','skip-cost: true','cpu-threads: 0','quiet: true','quiet-translation: true','gemm-precision: int8shiftAlphaAll','alignment: soft'].join('\n')+'\n';
 async function buildModel(pair,source,target,progress){
  const allocated={};
- for(const entry of RUWO_ASSETS.pairs[pair]){
+ const allocate=async entry=>{
   const bytes=await loadAsset(entry);
   const block=new runtime.AlignedMemory(bytes.byteLength,entry.type==='model'?256:64);
   block.getByteArrayView().set(new Uint8Array(bytes));allocated[entry.type]=block;progress(entry.size);
- }
+ };
+ // One large weights download plus the smaller vocabulary/lexicon files.
+ // Model pairs remain sequential, bounding peak RAM.
+ const files=RUWO_ASSETS.pairs[pair],large=files.find(x=>x.type==='model');
+ await Promise.all([allocate(large),(async()=>{for(const entry of files.filter(x=>x!==large))await allocate(entry);})()]);
  const vocabs=new runtime.AlignedMemoryList();
  if(allocated.vocab)vocabs.push_back(allocated.vocab);
  else {vocabs.push_back(allocated.srcvocab);vocabs.push_back(allocated.trgvocab);}

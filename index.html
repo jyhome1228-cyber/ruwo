@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/shell.css">
-  <link rel="stylesheet" href="./css/pages/index.css">
+  <link rel="stylesheet" href="./css/pages/index.css?v=29">
   <script type="module" src="./js/common/site-shell.js"></script>
-  <script type="module" src="./js/pages/translator.js?v=28"></script>
+  <script type="module" src="./js/pages/translator.js?v=29"></script>
   <title>루워(RUWO)</title>
 </head>
 <body class="site-shell">
@@ -51,6 +51,7 @@
           <div class="translator__output" id="translation-result" role="status">번역 결과가 여기에 표시됩니다.</div>
           <div class="translator__tools">
             <span class="translator__label">번역 결과</span>
+            <label id="tone-wrap" class="translator__tone" hidden>말투 <select id="tone-select" aria-label="번역 말투" class="translator__select"><option value="0">기본</option></select></label>
             <button type="button" id="copy-result" class="button translator__tool" disabled aria-label="번역 결과 복사">복사</button>
           </div>
         </div>
