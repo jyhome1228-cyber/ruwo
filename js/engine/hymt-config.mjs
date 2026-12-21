@@ -1,0 +1,21 @@
+// Third-party ONNX conversion of Tencent's Apache-2.0 Hy-MT2 1.8B.
+// Experimental WebGPU ONLY; never imported by the public translator.
+export const HYMT = Object.freeze({
+ id:"drnfns/Hy-MT2-1.8B-ONNX",
+ revision:"fef0be2697d444814d572e5d7f04582b3c2b6e85",
+ runtime:"https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
+ device:"webgpu", maxNewTokens:512
+});
+export function hymtMessages({text,source,target}){
+ if(typeof text!=="string"||!text.trim()||Array.from(text).length>200||!["ko","zh-Hans"].includes(source)||!["ko","zh-Hans"].includes(target)||source===target)
+  throw new Error("실험용 입력 조건을 확인하세요.");
+ const language=target==="ko"?"韩语":"简体中文";
+ // Official single translation prompt structure; no reference, system context or post-edit.
+ return [{role:"user",content:"将以下文本翻译成"+language+",注意只需要输出翻译后的结果,不要额外解释:\n\n"+text}];
+}
+export function hymtOutput(output){
+ const value=output?.[0]?.generated_text;
+ const result=typeof value==="string"?value:Array.isArray(value)&&value.at(-1)?.role==="assistant"?value.at(-1).content:null;
+ if(typeof result!=="string"||!result.trim())throw new Error("빈 번역 결과");
+ return result.trim();
+}

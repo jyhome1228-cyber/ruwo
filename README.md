@@ -5,6 +5,8 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
+v17 실험: 새 합성 홀드아웃 200문장, Hy-MT2 1.8B 웹 실험(명시 동의 후 WebGPU 다운로드), 공식 GGUF CPU 검증 스크립트. 공개 엔진과 원본 디자인 유지. [별도 비교 검증실](https://jyhome1228-cyber.github.io/ruwo/lab/hymt/) · [v17 검수 기록](docs/qa/2026-12-21-v17-engine-review.md).
+
 v16 1차: 원본 디자인과 Chrome 무료 번역 유지. 실무 고위험 의미 경고 추가, 검증실에 자동 미채택 문맥 명확화 후보 G 추가. 기존 공개 v15.1에서 동일 80개 문장 두 모드 160회 실제 실행 성공. 의미 정확도는 개선 검증 중이며 새 기반 모델을 공개 엔진으로 교체하지 않음. [2026-12-21 검수 기록](docs/qa/2026-12-21-engine-review.md).
 
 ## 기술 및 구조
