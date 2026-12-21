@@ -1,5 +1,5 @@
 /* RUWO's local translation worker. The upstream runtime is vendored under MPL-2.0. */
-importScripts('./runtime.js','./manifest.js','./asset-loader.js?v=31');
+importScripts('./runtime.js','./manifest.js','./asset-loader.js?v=32');
 const BASE='https://firefox-settings-attachments.cdn.mozilla.net/';
 const CACHE='ruwo-bergamot-2.1-wasm3';
 const loadAsset=createAssetLoader({base:BASE,mirror:'https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/9120b81445cc26b3a2f0dc05eca893e5a089da83/',cacheName:CACHE});

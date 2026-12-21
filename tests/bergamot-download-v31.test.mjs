@@ -38,3 +38,11 @@ test("warm verified cache bypasses network and reports progress",async()=>{
  assert.deepEqual(new Uint8Array(await loader(entry,(n,s)=>events.push([n,s]))),bytes);
  assert.deepEqual(events,[[4,"cache"]]);
 });
+test("secondary local database fallback reuses verified data when CacheStorage unavailable",async()=>{
+ const db=new Map();let requests=0;
+ const secondaryStorage={match:async k=>db.has(k)?new Response(db.get(k)):null,put:async(k,v)=>db.set(k,v),delete:async k=>db.delete(k)};
+ const opts={...options,secondaryStorage,fetcher:async()=>{requests++;return new Response(bytes);}};
+ await make(opts)(entry);
+ assert.deepEqual(new Uint8Array(await make(opts)(entry)),bytes);
+ assert.equal(requests,1);
+});
