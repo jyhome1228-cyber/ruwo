@@ -1,0 +1,133 @@
+{
+  "run": 50749603847,
+  "commit": "4f669d4add29f333b17a57b6718a5a5dc9018435",
+  "source": "GitHub Actions job logs",
+  "results": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 0.51초",
+      "elapsedMs": 6516
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.03초",
+      "elapsedMs": 87
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 0.49초",
+      "elapsedMs": 5127
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.04초",
+      "elapsedMs": 90
+    },
+    {
+      "engine": "chromium",
+      "status": "passed",
+      "cases": 4,
+      "externalTranslationRequests": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 2.29초",
+      "elapsedMs": 6078
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.29초",
+      "elapsedMs": 357
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 2.19초",
+      "elapsedMs": 6469
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.33초",
+      "elapsedMs": 396
+    },
+    {
+      "engine": "firefox",
+      "status": "passed",
+      "cases": 4,
+      "externalTranslationRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 0.43초",
+      "elapsedMs": 5839
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.04초",
+      "elapsedMs": 89
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 0.40초",
+      "elapsedMs": 4660
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.04초",
+      "elapsedMs": 90
+    },
+    {
+      "engine": "webkit",
+      "status": "passed",
+      "cases": 4,
+      "externalTranslationRequests": 0
+    }
+  ]
+}
