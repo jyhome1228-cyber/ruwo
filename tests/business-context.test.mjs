@@ -26,3 +26,11 @@ test('known omission or mistranslation flagged, acceptable synonym retained',()=
  assert.equal(businessWarnings({text:'지난달 금액에서 중복 청구된 120위안을 차감해 주세요.',source:'ko',output:'请扣除重复收取的120元。'}).length,0);
  assert.equal(businessWarnings({text:'集装箱进场截止日期为12月22日。',source:'zh-Hans',output:'시장입장기간은 12월 22일입니다.'}).length,1);
 });
+test('every benchmark mode has a corresponding lab checkbox',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('../lab/index.html',import.meta.url),'utf8');
+ const js=await readFile(new URL('../js/pages/engine-lab.js',import.meta.url),'utf8');
+ const matches=[...js.matchAll(/const (?:batchModes|\$=id=>document\.getElementById\(id\), modes)\s*=\s*\[([^\]]+)\]/gu)].flatMap(x=>[...x[1].matchAll(/"([^"\n]+)"/gu)].map(x=>x[1]));
+ assert.ok(matches.includes('native-context'));
+ for(const mode of matches)assert.match(html,new RegExp('id="batch-'+mode+'"'));
+});
