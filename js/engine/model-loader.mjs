@@ -36,7 +36,7 @@ export function createModelLoader({ workerFactory = () => new Worker(new URL("./
     return new Promise((resolve,reject)=>{
       const id = ++sequence;
       pending = {id,resolve,reject,timer:setTimeout(()=>{ settle("번역 시간 초과"); fail("번역 시간 초과"); },120000)};
-      try { worker.postMessage({type:"translate",id,text,source,target,...(variant==="glossary"?{variant}:{})}); } catch { settle("번역 요청 실패"); }
+      try { worker.postMessage({type:"translate",id,text,source,target,...(["glossary","glossary-v19"].includes(variant)?{variant}:{})}); } catch { settle("번역 요청 실패"); }
     });
   }
   function cancel() { release(); emit("idle"); }

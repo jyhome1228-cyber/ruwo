@@ -1,0 +1,863 @@
+{
+  "method": "Replay saved real Chrome raw outputs, not new inference. Counts old calls from recorded retries and new calls from instrumented pipeline.",
+  "totals": {
+    "rows": 80,
+    "oldCalls": 88,
+    "newCalls": 80,
+    "unchanged": 80,
+    "unexpected": 0
+  },
+  "rows": [
+    {
+      "id": "P01-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "经理失业了，所以请明天早上再次要求付款。",
+      "newOutput": "经理失业了，所以请明天早上再次要求付款。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 외근 의미",
+        "실무 의미 보존 확인: 결재(승인)와 결제(지불) 구분",
+        "전문 용어 확인: 결재",
+        "전문 용어 확인: 외근"
+      ]
+    },
+    {
+      "id": "P01-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "장관이 출근할 예정이니 내일 아침에 승인 신청서를 제출해 주세요.",
+      "newOutput": "장관이 출근할 예정이니 내일 아침에 승인 신청서를 제출해 주세요.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 외근 의미",
+        "전문 용어 확인: 外出办公"
+      ]
+    },
+    {
+      "id": "P02-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "如果会议内容和会议记录不同，请根据会议记录进行。",
+      "newOutput": "如果会议内容和会议记录不同，请根据会议记录进行。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P02-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "내가 전달하는 내용이 회의록과 일치하지 않는 경우 회의록을 참조하십시오.",
+      "newOutput": "내가 전달하는 내용이 회의록과 일치하지 않는 경우 회의록을 참조하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P03-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "参加这次会议似乎很困难。你能先分享材料吗？",
+      "newOutput": "参加这次会议似乎很困难。你能先分享材料吗？",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P03-Z",
+      "oldCalls": 3,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "이 회의에 참석하지 못할 수도 있습니다. 먼저 정보를 공유할 수 있습니까?",
+      "newOutput": "이 회의에 참석하지 못할 수도 있습니다. 먼저 정보를 공유할 수 있습니까?",
+      "unchanged": true,
+      "retainedWarnings": [
+        "부정 또는 제한 조건 보존 확인"
+      ]
+    },
+    {
+      "id": "P04-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "我们还没有确认，所以请不要向其他团队宣布。",
+      "newOutput": "我们还没有确认，所以请不要向其他团队宣布。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P04-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "아직 결정되지 않았으므로 당분간 다른 부서에 알리지 마십시오.",
+      "newOutput": "아직 결정되지 않았으므로 당분간 다른 부서에 알리지 마십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P05-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "即使负责人发生变化，我也会完成现有的请求。",
+      "newOutput": "即使负责人发生变化，我也会完成现有的请求。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P05-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "담당자가 변경되더라도 이전 지원 사항의 처리에 대한 책임은 본인에게 있습니다.",
+      "newOutput": "담당자가 변경되더라도 이전 지원 사항의 처리에 대한 책임은 본인에게 있습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P06-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "3% 的折扣率仅适用于新客户的第一个订单。",
+      "newOutput": "3% 的折扣率仅适用于新客户的第一个订单。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P06-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "신규 고객은 첫 주문 시에만 3% 할인을 받을 수 있습니다.",
+      "newOutput": "신규 고객은 첫 주문 시에만 3% 할인을 받을 수 있습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P07-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "这次提议的单价不包括增值税。",
+      "newOutput": "这次提议的单价不包括增值税。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P07-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "이번에 제안된 단가는 VAT가 없는 가격입니다.",
+      "newOutput": "이번에 제안된 단가는 VAT가 없는 가격입니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P08-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "如果价格调整困难，请查看支付条款是否可以放宽。",
+      "newOutput": "如果价格调整困难，请查看支付条款是否可以放宽。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P08-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "가격 조정이 어렵다면 지불 조건을 완화할 수 있는지 여부를 고려하십시오.",
+      "newOutput": "가격 조정이 어렵다면 지불 조건을 완화할 수 있는지 여부를 고려하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P09-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "我们将在本周内检查和回复，看看是否有供应。",
+      "newOutput": "我们将在本周内检查和回复，看看是否有供应。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P09-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "이번 주 안에 공급하고 회신할 수 있음을 확인합니다.",
+      "newOutput": "이번 주 안에 공급하고 회신할 수 있음을 확인합니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P10-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "报价到期日过后，很难以相同的价格供应。",
+      "newOutput": "报价到期日过后，很难以相同的价格供应。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P10-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "견적이 만료된 후에는 동일한 가격으로 공급하기가 어렵습니다.",
+      "newOutput": "견적이 만료된 후에는 동일한 가격으로 공급하기가 어렵습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P11-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "每种颜色的最低起订量为 200，您不能通过混合颜色进行订购。",
+      "newOutput": "每种颜色的最低起订量为 200，您不能通过混合颜色进行订购。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "수량·단위 연결 확인: 개수"
+      ]
+    },
+    {
+      "id": "P11-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "최소 주문 수량은 색상당 200개이며 색상 혼합 주문은 지원되지 않습니다.",
+      "newOutput": "최소 주문 수량은 색상당 200개이며 색상 혼합 주문은 지원되지 않습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P12-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "如果我们在样本检验中失败，我们将不会开始批量生产。",
+      "newOutput": "如果我们在样本检验中失败，我们将不会开始批量生产。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P12-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "샘플 수용이 자격이 없으면 대량 생산을 시작하지 않습니다.",
+      "newOutput": "샘플 수용이 자격이 없으면 대량 생산을 시작하지 않습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P13-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "请检查产品是否与之前的规格相同。",
+      "newOutput": "请检查产品是否与之前的规格相同。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P13-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "지난번에 요청한 사양과 일치하는 제품인지 확인하십시오.",
+      "newOutput": "지난번에 요청한 사양과 일치하는 제품인지 확인하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P14-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "包装成本由供应商承担，模具成本另行协商。",
+      "newOutput": "包装成本由供应商承担，模具成本另行协商。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P14-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "포장재의 비용은 공급자가 부담해야 하며 금형 수수료는 별도로 협상됩니다.",
+      "newOutput": "포장재의 비용은 공급자가 부담해야 하며 금형 수수료는 별도로 협상됩니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P15-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "在发送订单之前，请检查库存数量和生产时间。",
+      "newOutput": "在发送订单之前，请检查库存数量和生产时间。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P15-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "구매 주문을 보내기 전에 재고 수량과 생산 주기를 확인하십시오.",
+      "newOutput": "구매 주문을 보내기 전에 재고 수량과 생산 주기를 확인하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P16-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "集装箱进口截止日期为 12 月 22 日，之后无法进入。",
+      "newOutput": "集装箱进口截止日期为 12 月 22 日，之后无法进入。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "전문 용어 확인: 컨테이너 반입"
+      ]
+    },
+    {
+      "id": "P16-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "12월 22일 시장입장기간은 12월 22일이며, 기한 이후에는 시장에 진입할 수 없습니다.",
+      "newOutput": "12월 22일 시장입장기간은 12월 22일이며, 기한 이후에는 시장에 진입할 수 없습니다.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "숫자 또는 표기 차이 확인",
+        "실무 의미 보존 확인: 컨테이너 반입",
+        "전문 용어 확인: 集装箱进场"
+      ]
+    },
+    {
+      "id": "P17-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "即使船舶延误，也请检查现有票价是否保持不变。",
+      "newOutput": "即使船舶延误，也请检查现有票价是否保持不变。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 화물 운임",
+        "전문 용어 확인: 운임"
+      ]
+    },
+    {
+      "id": "P17-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "선박이 항구 지연을 떠나더라도 원래 화물이 변경되지 않았는지 확인하십시오.",
+      "newOutput": "선박이 항구 지연을 떠나더라도 원래 화물이 변경되지 않았는지 확인하십시오.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 화물 운임",
+        "전문 용어 확인: 运费"
+      ]
+    },
+    {
+      "id": "P18-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "由于进口申报所需的文件遗漏，清关被搁置。",
+      "newOutput": "由于进口申报所需的文件遗漏，清关被搁置。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P18-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "수입신고에 필요한 서류가 부족하여 통관이 일시적으로 보류되었습니다.",
+      "newOutput": "수입신고에 필요한 서류가 부족하여 통관이 일시적으로 보류되었습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P19-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "当货物到达时，将到达指示发送给收货人。",
+      "newOutput": "当货物到达时，将到达指示发送给收货人。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P19-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "상품이 도착한 후 수취인에게 도착 통지를 보내주십시오.",
+      "newOutput": "상품이 도착한 후 수취인에게 도착 통지를 보내주십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P20-K",
+      "oldCalls": 3,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "总重量480公斤，净重435公斤。请不要混淆这两个数字。",
+      "newOutput": "总重量480公斤，净重435公斤。请不要混淆这两个数字。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "총중량·순중량과 수치 연결 확인"
+      ]
+    },
+    {
+      "id": "P20-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "총 중량은 480kg이고 순중량은 435kg입니다. 이 두 값을 혼동하지 마십시오.",
+      "newOutput": "총 중량은 480kg이고 순중량은 435kg입니다. 이 두 값을 혼동하지 마십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P21-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "汇款费用由发件人承担，收款人必须收到全部 2,500 美元。",
+      "newOutput": "汇款费用由发件人承担，收款人必须收到全部 2,500 美元。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P21-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "송금 수수료는 송금인이 부담하며 수취인은 $2,500의 전액을 받아야 합니다.",
+      "newOutput": "송금 수수료는 송금인이 부담하며 수취인은 $2,500의 전액을 받아야 합니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P22-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "订单确认后支付 30% 的预付款，剩余 70% 存放在发货前。",
+      "newOutput": "订单确认后支付 30% 的预付款，剩余 70% 存放在发货前。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P22-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "주문 확인 후 선지급금의 30%가 지불되고 나머지 70%는 발송 전에 지불됩니다.",
+      "newOutput": "주문 확인 후 선지급금의 30%가 지불되고 나머지 70%는 발송 전에 지불됩니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P23-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "存款详情已确认，但未确认订单金额。",
+      "newOutput": "存款详情已确认，但未确认订单金额。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P23-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "계정이 확정되었지만 지불이 어떤 주문에 해당하는지 아직 확인하지 않았습니다.",
+      "newOutput": "계정이 확정되었지만 지불이 어떤 주문에 해당하는지 아직 확인하지 않았습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P24-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "请从上个月的账单金额中扣除120元。",
+      "newOutput": "请从上个月的账单金额中扣除120元。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 중복 청구",
+        "전문 용어 확인: 중복 청구"
+      ]
+    },
+    {
+      "id": "P24-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "전월 청구액에서 120위안의 중복 청구액을 차감하십시오.",
+      "newOutput": "전월 청구액에서 120위안의 중복 청구액을 차감하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P25-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "请将货物搁置，直到余额押金被确认。",
+      "newOutput": "请将货物搁置，直到余额押金被确认。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "전문 용어 확인: 잔금 입금"
+      ]
+    },
+    {
+      "id": "P25-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "잔액을 확인하기 전에 선적을 연기하십시오.",
+      "newOutput": "잔액을 확인하기 전에 선적을 연기하십시오.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 잔금 입금",
+        "전문 용어 확인: 尾款到账"
+      ]
+    },
+    {
+      "id": "P26-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "在 80件产品中有 12件发现了同样的缺陷。",
+      "newOutput": "在 80件产品中有 12件发现了同样的缺陷。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P26-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "80개 제품 중 12개가 동일한 품질 문제를 발견했습니다.",
+      "newOutput": "80개 제품 중 12개가 동일한 품질 문제를 발견했습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P27-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "如果重新发送困难，请告诉我是否可以退款。",
+      "newOutput": "如果重新发送困难，请告诉我是否可以退款。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P27-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "재배송이 어려운 경우 환불이 가능한지 알려주세요.",
+      "newOutput": "재배송이 어려운 경우 환불이 가능한지 알려주세요.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P28-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "外部包装没有损坏，但部分内部产品已损坏。",
+      "newOutput": "外部包装没有损坏，但部分内部产品已损坏。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P28-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "외부 포장은 손상되지 않았지만 일부 내부 제품이 손상되었습니다.",
+      "newOutput": "외부 포장은 손상되지 않았지만 일부 내부 제품이 손상되었습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P29-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "请同时提交缺陷原因的分析结果和防止复发的措施。",
+      "newOutput": "请同时提交缺陷原因的分析结果和防止复发的措施。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P29-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "또한 재발 방지를 위한 잘못된 원인 분석 및 조치의 결과를 제출하십시오.",
+      "newOutput": "또한 재발 방지를 위한 잘못된 원인 분석 및 조치의 결과를 제출하십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P30-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "只有在退回收到的产品后才会发送交易所。",
+      "newOutput": "只有在退回收到的产品后才会发送交易所。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 교환용 제품",
+        "전문 용어 확인: 교환품"
+      ]
+    },
+    {
+      "id": "P30-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "교환된 품목은 반품된 원래 제품을 받은 후에만 발송됩니다.",
+      "newOutput": "교환된 품목은 반품된 원래 제품을 받은 후에만 발송됩니다.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "조건과 결과의 연결 확인",
+        "전문 용어 확인: 换货商品"
+      ]
+    },
+    {
+      "id": "P31-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "交货期限自签订合同之日起15个工作日内。",
+      "newOutput": "交货期限自签订合同之日起15个工作日内。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "수량·단위 연결 확인: 날짜"
+      ]
+    },
+    {
+      "id": "P31-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "배송기간은 계약일로부터 영업일 기준 15일 이내입니다.",
+      "newOutput": "배송기간은 계약일로부터 영업일 기준 15일 이내입니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P32-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "除非双方书面同意，否则不能更改单价。",
+      "newOutput": "除非双方书面同意，否则不能更改单价。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P32-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "당사자가 서면으로 동의하지 않는 한 단가는 조정되지 않습니다.",
+      "newOutput": "당사자가 서면으로 동의하지 않는 한 단가는 조정되지 않습니다.",
+      "unchanged": true,
+      "retainedWarnings": [
+        "조건과 결과의 연결 확인"
+      ]
+    },
+    {
+      "id": "P33-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "此更改不适用于现有合同。",
+      "newOutput": "此更改不适用于现有合同。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "실무 의미 보존 확인: 소급 적용",
+        "전문 용어 확인: 소급 적용"
+      ]
+    },
+    {
+      "id": "P33-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "이 변경 사항은 이전에 서명한 계약에 소급 적용되지 않습니다.",
+      "newOutput": "이 변경 사항은 이전에 서명한 계약에 소급 적용되지 않습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P34-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "不可抗力造成的延误必须提前通知，不会自动豁免。",
+      "newOutput": "不可抗力造成的延误必须提前通知，不会自动豁免。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P34-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "불가항력으로 인한 지연은 사전에 알려야 하며 자동으로 책임이 면제되지 않습니다.",
+      "newOutput": "불가항력으로 인한 지연은 사전에 알려야 하며 자동으로 책임이 면제되지 않습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P35-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "请求终止合同的一方必须至少提前 30 天以书面形式通知另一方。",
+      "newOutput": "请求终止合同的一方必须至少提前 30 天以书面形式通知另一方。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P35-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "계약 해지를 제안한 당사자는 최소 30일 전에 서면으로 상대방에게 통지해야 합니다.",
+      "newOutput": "계약 해지를 제안한 당사자는 최소 30일 전에 서면으로 상대방에게 통지해야 합니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P36-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "附上修改后的报价。请丢弃现有报价，如果您对金额有任何异议，请在周五之前回复。",
+      "newOutput": "附上修改后的报价。请丢弃现有报价，如果您对金额有任何异议，请在周五之前回复。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P36-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "개정된 인용문이 포함되어 있습니다. 원래 견적을 무효화하십시오. 금액에 대해 이의가 있는 경우 금요일 전에 회신해 주십시오.",
+      "newOutput": "개정된 인용문이 포함되어 있습니다. 원래 견적을 무효화하십시오. 금액에 대해 이의가 있는 경우 금요일 전에 회신해 주십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P37-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "数量与以前相同，但包装单元已从 20 更改为 10。不添加包装成本。",
+      "newOutput": "数量与以前相同，但包装单元已从 20 更改为 10。不添加包装成本。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P37-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "총 수량은 동일하지만 포장 단위는 20개에서 10개로 변경되었습니다. 추가 포장비는 없습니다.",
+      "newOutput": "총 수량은 동일하지만 포장 단위는 20개에서 10개로 변경되었습니다. 추가 포장비는 없습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P38-K",
+      "oldCalls": 3,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "即使今天从工厂发货，下周初也可以发货。将两个时间表分开并指导客户。",
+      "newOutput": "即使今天从工厂发货，下周初也可以发货。将两个时间表分开并指导客户。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "선적과 발송 구분 확인"
+      ]
+    },
+    {
+      "id": "P38-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "공장이 오늘 배송되더라도 다음 주 초까지 배송되지 않습니다. 두 가지 시간 준비를 구별하고 고객에게 알리십시오.",
+      "newOutput": "공장이 오늘 배송되더라도 다음 주 초까지 배송되지 않습니다. 두 가지 시간 준비를 구별하고 고객에게 알리십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P39-K",
+      "oldCalls": 3,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "只有不符合标准的项目在第一次测试中重新检查。没有必要重新检查整个产品。",
+      "newOutput": "只有不符合标准的项目在第一次测试中重新检查。没有必要重新检查整个产品。",
+      "unchanged": true,
+      "retainedWarnings": [
+        "숫자 또는 표기 차이 확인"
+      ]
+    },
+    {
+      "id": "P39-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "첫 번째 검사에서 첫 번째 검사를 충족하지 못한 품목만 재검사되며 모든 제품을 재조사할 필요가 없습니다.",
+      "newOutput": "첫 번째 검사에서 첫 번째 검사를 충족하지 못한 품목만 재검사되며 모든 제품을 재조사할 필요가 없습니다.",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P40-K",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "此订单不会延长交货时间。如果无法提供供应，请将可能的替代品和原因分享出去。",
+      "newOutput": "此订单不会延长交货时间。如果无法提供供应，请将可能的替代品和原因分享出去。",
+      "unchanged": true,
+      "retainedWarnings": []
+    },
+    {
+      "id": "P40-Z",
+      "oldCalls": 1,
+      "newCalls": 1,
+      "unexpected": false,
+      "oldOutput": "이 주문은 배송 시간을 연장하지 않습니다. 사용할 수 없는 경우 대체 제품과 원인을 동시에 알려주십시오.",
+      "newOutput": "이 주문은 배송 시간을 연장하지 않습니다. 사용할 수 없는 경우 대체 제품과 원인을 동시에 알려주십시오.",
+      "unchanged": true,
+      "retainedWarnings": []
+    }
+  ]
+}

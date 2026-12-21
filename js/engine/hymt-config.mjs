@@ -1,3 +1,4 @@
+import {glossaryHintsV19} from "../../data/ruwo-glossary-v19.mjs?v=19";
 import {glossaryHints} from "../../data/ruwo-glossary-v18.mjs?v=18";
 // Third-party ONNX conversion of Tencent's Apache-2.0 Hy-MT2 1.8B.
 // Experimental WebGPU ONLY; never imported by the public translator.
@@ -12,7 +13,7 @@ export function hymtMessages({text,source,target,variant="base"}){
   throw new Error("실험용 입력 조건을 확인하세요.");
  const language=target==="ko"?"韩语":"简体中文";
  // Official single translation prompt structure; no reference, system context or post-edit.
- const hints=variant==="glossary"?glossaryHints({text,source}):[];
+ const hints=variant==="glossary-v19"?glossaryHintsV19({text,source}):variant==="glossary"?glossaryHints({text,source}):[];
  const prefix=hints.length?"参考下面的翻译：\n"+hints.map(h=>h.from+" 翻译成 "+h.to).join("\n")+"\n\n":"";
  return [{role:"user",content:prefix+"将以下文本翻译成"+language+",注意只需要输出翻译后的结果,不要额外解释:\n\n"+text}];
 }

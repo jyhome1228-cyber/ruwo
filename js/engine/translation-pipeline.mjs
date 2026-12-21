@@ -1,11 +1,11 @@
 import {improveTranslation} from "./quality.mjs?v=151";
 import {splitSentences} from "./sentence-translation.mjs?v=151";
 import {sourceVariant} from "./source-normalization.mjs?v=151";
-import {evaluateCandidate,verifiedWalkingInsertion} from "./candidate-selection.mjs?v=151";
-import {verifiedQuestionRecovery} from "./segmented-native.mjs?v=151";
+import {evaluateCandidate,verifiedWalkingInsertion,canAttemptWalkingInsertion} from "./candidate-selection.mjs?v=19";
+import {verifiedQuestionRecovery,canAttemptQuestionRecovery} from "./segmented-native.mjs?v=19";
 import {businessWarnings} from "./business-context.mjs?v=16";
-import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=18.1";
-export const PIPELINE_VERSION="ruwo-pipeline-7";
+import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=19";
+export const PIPELINE_VERSION="ruwo-pipeline-8";
 const questions=t=>(t.match(/[?？]/g)||[]).length;
 const quoted=t=>/["“”‘’「」『』]/u.test(t);
 async function translateBaseline({text,source,target,signal,translate,onRetry=()=>{}}){
@@ -19,6 +19,7 @@ async function translateBaseline({text,source,target,signal,translate,onRetry=()
  if(!warnings.length||quoted(text))return original;
  const variant=sourceVariant({text,source,warnings});
  if(variant){
+  if(!canAttemptWalkingInsertion({text,source,target,variant:variant.id,base:base.text,warnings}))return original;
   const start=performance.now();
   try{
    onRetry();check();const altRaw=await translate({...request,text:variant.text});check();
@@ -31,7 +32,7 @@ async function translateBaseline({text,source,target,signal,translate,onRetry=()
  }
  const parts=splitSentences(text,source);
  // Do not split connected clauses, invent missing content, or make unbounded model calls.
- if(parts.length<2||parts.length>4||parts.map(x=>x.replace(/\s/g,"")).join("")!==text.replace(/\s/g,""))return original;
+ if(!canAttemptQuestionRecovery({text,source,target,base:base.text,parts,warnings}))return original;
  const start=performance.now();
  try{
  onRetry();const outputs=[];

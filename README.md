@@ -5,6 +5,8 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
+v19: 실무 용어 112개(실험 후보), 불가능한 재번역 호출 사전 차단, 전체 280문장 실행 옵션과 선택 기반 검증실, 결재/결제 의미 경고. [v19 검수 기록](docs/qa/2026-12-21-v19-engine-review.md).
+
 v18: 실무 용어 14개 및 수량·단위 연결 검토, 제한적 제품 개수 보정, Hy-MT2 용어 지정 비교 후보. 기존 UI·무료 방식 유지. [v18 검수 기록](docs/qa/2026-12-21-v18-engine-review.md).
 
 v17 실험: 새 합성 홀드아웃 200문장, Hy-MT2 1.8B 웹 실험(명시 동의 후 WebGPU 다운로드), 공식 GGUF CPU 검증 스크립트. 공개 엔진과 원본 디자인 유지. [별도 비교 검증실](https://jyhome1228-cyber.github.io/ruwo/lab/hymt/) · [v17 검수 기록](docs/qa/2026-12-21-v17-engine-review.md).

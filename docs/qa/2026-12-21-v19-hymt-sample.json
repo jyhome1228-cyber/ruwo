@@ -1,0 +1,487 @@
+{
+  "createdAt": "2026-12-21T04:15:08.336748+00:00",
+  "engine": "Tencent Hy-MT2 1.8B Q4_K_M CPU v19",
+  "runtime": "0.3.38",
+  "scope": "independent10",
+  "expected": 20,
+  "model_sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+  "threads": 6,
+  "load_ms": 4456.2,
+  "generation": {
+    "temperature": 0,
+    "repeat_penalty": 1.05,
+    "max_tokens": 512,
+    "n_ctx": 1024
+  },
+  "rows": [
+    {
+      "id": "V17-01-02-K",
+      "category": "업무·승인",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "결재는 완료됐지만 아직 결제하지 않았습니다.",
+      "reference": "审批已完成，但尚未付款。",
+      "hints": [],
+      "mode": "base",
+      "status": "ok",
+      "output": "交易已经完成，但还没有进行支付。",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 6243.5,
+      "review_note": "결재를 거래로 오역",
+      "warnings": [
+        "업무 의미 확인: 결재와 결제 구분"
+      ]
+    },
+    {
+      "id": "V17-01-02-K",
+      "category": "업무·승인",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "결재는 완료됐지만 아직 결제하지 않았습니다.",
+      "reference": "审批已完成，但尚未付款。",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "交易已经完成，但还没有进行支付。",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 6390.9,
+      "review_note": "결재를 거래로 오역; 용어 힌트 없음",
+      "warnings": [
+        "업무 의미 확인: 결재와 결제 구분"
+      ]
+    },
+    {
+      "id": "V17-02-02-Z",
+      "category": "가격·결제",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "本次汇款手续费由汇款人而非收款人承担。",
+      "reference": "이번 송금 건의 수수료는 수취인이 아닌 송금인이 부담합니다.",
+      "hints": [
+        {
+          "id": "payment-remittance",
+          "from": "汇款手续费",
+          "to": "송금 수수료"
+        },
+        {
+          "id": "remitter",
+          "from": "汇款人",
+          "to": "송금인"
+        },
+        {
+          "id": "payee",
+          "from": "收款人",
+          "to": "수취인"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "이번 송금 수수료는 수취인이 아닌 송금인이 부담합니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 14805.6,
+      "review_note": "수취인과 송금인 부담 관계 정확",
+      "warnings": []
+    },
+    {
+      "id": "V17-02-02-Z",
+      "category": "가격·결제",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "本次汇款手续费由汇款人而非收款人承担。",
+      "reference": "이번 송금 건의 수수료는 수취인이 아닌 송금인이 부담합니다.",
+      "hints": [
+        {
+          "id": "payment-remittance",
+          "from": "汇款手续费",
+          "to": "송금 수수료"
+        },
+        {
+          "id": "remitter",
+          "from": "汇款人",
+          "to": "송금인"
+        },
+        {
+          "id": "payee",
+          "from": "收款人",
+          "to": "수취인"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "이번 송금 수수료는 수령인이 아닌 송금자가 부담합니다.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 13490,
+      "review_note": "수령인·송금자 표현은 의미 보존하나 금융 실무 용어로 다듬기 필요",
+      "warnings": []
+    },
+    {
+      "id": "V17-03-02-K",
+      "category": "물류·통관",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "선박이 출항했지만 화물은 아직 목적항에 도착하지 않았습니다.",
+      "reference": "船舶已离港，但货物尚未抵达目的港。",
+      "hints": [
+        {
+          "id": "port-destination",
+          "from": "목적항",
+          "to": "目的港"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "船只已启航，但货物尚未到达目的地。",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 6880.4,
+      "review_note": "목적항을 일반 목적지로 표현",
+      "warnings": []
+    },
+    {
+      "id": "V17-03-02-K",
+      "category": "물류·통관",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "선박이 출항했지만 화물은 아직 목적항에 도착하지 않았습니다.",
+      "reference": "船舶已离港，但货物尚未抵达目的港。",
+      "hints": [
+        {
+          "id": "port-destination",
+          "from": "목적항",
+          "to": "目的港"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "船只已启航，但货物尚未到达目的港。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 7123.5,
+      "review_note": "목적항과 출항·미도착 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-02-Z",
+      "category": "구매·생산",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "未获样品批准，不开始量产。",
+      "reference": "샘플 승인이 없으면 대량 생산을 시작하지 않습니다.",
+      "hints": [
+        {
+          "id": "sample-approval",
+          "from": "样品批准",
+          "to": "샘플 승인"
+        },
+        {
+          "id": "mass-production",
+          "from": "量产",
+          "to": "대량 생산"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "샘플 승인이 받지 못했으므로 대량 생산을 시작하지 않습니다.",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 13544.7,
+      "review_note": "같은 조건→인과 오류 및 문법 오류",
+      "warnings": []
+    },
+    {
+      "id": "V17-04-02-Z",
+      "category": "구매·생산",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "未获样品批准，不开始量产。",
+      "reference": "샘플 승인이 없으면 대량 생산을 시작하지 않습니다.",
+      "hints": [
+        {
+          "id": "sample-approval",
+          "from": "样品批准",
+          "to": "샘플 승인"
+        },
+        {
+          "id": "mass-production",
+          "from": "量产",
+          "to": "대량 생산"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "샘플 승인이 받지 못했으므로 대량 생산을 시작하지 않습니다.",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 9202.9,
+      "review_note": "승인 없으면 생산하지 않는 조건을 미승인 사실에 근거한 인과로 바꿈; 문법 오류",
+      "warnings": []
+    },
+    {
+      "id": "V17-05-02-K",
+      "category": "품질·환불",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "포장은 손상됐지만 내용물은 정상입니다.",
+      "reference": "包装受损，但内容物完好。",
+      "hints": [
+        {
+          "id": "contents",
+          "from": "내용물",
+          "to": "内容物"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "包装已经损坏，但内部物品完好无损。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 5553.9,
+      "review_note": "포장 손상 및 내용물 정상 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-05-02-K",
+      "category": "품질·환불",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "포장은 손상됐지만 내용물은 정상입니다.",
+      "reference": "包装受损，但内容物完好。",
+      "hints": [
+        {
+          "id": "contents",
+          "from": "내용물",
+          "to": "内容物"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "包装已受损，但内容物正常。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 5521.5,
+      "review_note": "포장 손상 및 내용물 정상 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-06-02-Z",
+      "category": "계약·조건",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "本次修订条款不追溯适用于此前的合同。",
+      "reference": "이번 개정 조항은 이전 계약에 소급 적용하지 않습니다.",
+      "hints": [
+        {
+          "id": "retroactive",
+          "from": "追溯适用",
+          "to": "소급 적용"
+        },
+        {
+          "id": "revised-clause",
+          "from": "修订条款",
+          "to": "개정 조항"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "이번 개정 조항은 이전의 계약에 소급 적용되지 않습니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 12815.5,
+      "review_note": "소급 적용하지 않는 관계 복원",
+      "warnings": []
+    },
+    {
+      "id": "V17-06-02-Z",
+      "category": "계약·조건",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "本次修订条款不追溯适用于此前的合同。",
+      "reference": "이번 개정 조항은 이전 계약에 소급 적용하지 않습니다.",
+      "hints": [
+        {
+          "id": "retroactive",
+          "from": "追溯适用",
+          "to": "소급 적용"
+        },
+        {
+          "id": "revised-clause",
+          "from": "修订条款",
+          "to": "개정 조항"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "이번 개정 조항은 이전의 계약에 적용되지 않습니다.",
+      "review": "fail",
+      "finish_reason": "stop",
+      "ms": 8740.7,
+      "review_note": "비소급 의미를 일반 적용하지 않음으로 오역",
+      "warnings": [
+        "전문 용어 확인: 追溯适用"
+      ]
+    },
+    {
+      "id": "V17-07-02-K",
+      "category": "고객 응대",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "제품을 이미 개봉하셨는지 알려 주실 수 있을까요?",
+      "reference": "请问您是否已经拆开产品包装？",
+      "hints": [],
+      "mode": "base",
+      "status": "ok",
+      "output": "能告诉我您是否已经打开产品吗？",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 5275.3,
+      "review_note": "개봉을 제품 열기라는 어색한 표현으로 번역",
+      "warnings": []
+    },
+    {
+      "id": "V17-07-02-K",
+      "category": "고객 응대",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "제품을 이미 개봉하셨는지 알려 주실 수 있을까요?",
+      "reference": "请问您是否已经拆开产品包装？",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "能告诉我您是否已经打开产品吗？",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 11058.8,
+      "review_note": "동일한 개봉 표현",
+      "warnings": []
+    },
+    {
+      "id": "V17-08-02-Z",
+      "category": "일상·이동",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "您不用等到我到达。",
+      "reference": "제가 도착하기 전까지 기다리지 않으셔도 됩니다.",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "당신은 제가 도착할 때까지 기다릴 필요 없어요.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 12945.5,
+      "review_note": "동일한 어투",
+      "warnings": []
+    },
+    {
+      "id": "V17-08-02-Z",
+      "category": "일상·이동",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "您不用等到我到达。",
+      "reference": "제가 도착하기 전까지 기다리지 않으셔도 됩니다.",
+      "hints": [],
+      "mode": "base",
+      "status": "ok",
+      "output": "당신은 제가 도착할 때까지 기다릴 필요 없어요.",
+      "review": "minor",
+      "finish_reason": "stop",
+      "ms": 8477.2,
+      "review_note": "의미 보존, 한국어 당신은 표현 어색",
+      "warnings": []
+    },
+    {
+      "id": "V17-09-02-K",
+      "category": "숫자·식별자",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "규격은 210mm × 297mm이며 두께는 0.8mm입니다.",
+      "reference": "规格为210毫米×297毫米，厚度为0.8毫米。",
+      "hints": [],
+      "mode": "base",
+      "status": "ok",
+      "output": "规格为210毫米×297毫米，厚度为0.8毫米。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 8573.4,
+      "review_note": "규격과 모든 치수 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-09-02-K",
+      "category": "숫자·식별자",
+      "source": "ko",
+      "target": "zh-Hans",
+      "text": "규격은 210mm × 297mm이며 두께는 0.8mm입니다.",
+      "reference": "规格为210毫米×297毫米，厚度为0.8毫米。",
+      "hints": [],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "规格为210毫米×297毫米，厚度为0.8毫米。",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 7841.6,
+      "review_note": "규격과 모든 치수 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-10-02-Z",
+      "category": "복합·부정·주체",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "如果供应商无法提前交期，我会先征得客户同意。",
+      "reference": "공급처가 납기를 당길 수 없으면 고객에게 먼저 동의를 받겠습니다.",
+      "hints": [
+        {
+          "id": "supplier",
+          "from": "供应商",
+          "to": "공급처"
+        },
+        {
+          "id": "lead-time",
+          "from": "交期",
+          "to": "납기"
+        }
+      ],
+      "mode": "glossary-v19",
+      "status": "ok",
+      "output": "공급처가 납기를 앞당길 수 없다면, 먼저 고객의 동의를 구할 것입니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 10925.8,
+      "review_note": "납기 단축 불가 조건 및 고객 동의 보존",
+      "warnings": []
+    },
+    {
+      "id": "V17-10-02-Z",
+      "category": "복합·부정·주체",
+      "source": "zh-Hans",
+      "target": "ko",
+      "text": "如果供应商无法提前交期，我会先征得客户同意。",
+      "reference": "공급처가 납기를 당길 수 없으면 고객에게 먼저 동의를 받겠습니다.",
+      "hints": [
+        {
+          "id": "supplier",
+          "from": "供应商",
+          "to": "공급처"
+        },
+        {
+          "id": "lead-time",
+          "from": "交期",
+          "to": "납기"
+        }
+      ],
+      "mode": "base",
+      "status": "ok",
+      "output": "공급업체가 예정된 기한보다 앞당겨서 납품할 수 없다면, 먼저 고객의 동의를 구할 것입니다.",
+      "review": "pass",
+      "finish_reason": "stop",
+      "ms": 17914.1,
+      "review_note": "납기 단축 불가 조건 및 고객 동의 보존",
+      "warnings": []
+    }
+  ],
+  "review_method": "AI 비블라인드 정성 판정. v17/v18 실제 CPU 시험에 없던 10문장, 사전 구성 시 일부 원문을 확인했으므로 완전 독립 검증 아님."
+}

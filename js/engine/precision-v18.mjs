@@ -38,6 +38,9 @@ export function precisionWarnings({text,source,output}){
  }
  if(lang==="zh"&&/截止时间|截止日期|截止期限|最后期限/u.test(text)&&!/마감|기한|종료\s*(?:시간|일시)|까지|최종\s*(?:시간|일자)/u.test(output))warnings.push("기한 관계 확인: 마감과 시작 구분");
  if(lang==="ko"&&/마감\s*(?:시간|일시|일자|기한)|(?:반입|제출|신청|주문|접수|납품)\s*마감/u.test(text)&&!/截止|截至|最后期限|到期|结束|最晚/u.test(output))warnings.push("기한 관계 확인: 마감과 시작 구분");
+ // Coexisting approval and payment are different concepts; neither may be collapsed.
+ if(lang==="ko"&&/결재/u.test(text)&&/결제/u.test(text)&&(!/审批|批准|签批|核准|审核/u.test(output)||!/付款|支付|结算/u.test(output)))warnings.push("업무 의미 확인: 결재와 결제 구분");
+ if(lang==="zh"&&/审批|批准|签批/u.test(text)&&/付款|支付|结算/u.test(text)&&(!/결재|승인/u.test(output)||!/결제|지급|지불|송금|납부/u.test(output)))warnings.push("업무 의미 확인: 결재와 결제 구분");
  return [...new Set(warnings)];
 }
 
