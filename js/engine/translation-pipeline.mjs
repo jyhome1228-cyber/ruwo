@@ -4,7 +4,8 @@ import {sourceVariant} from "./source-normalization.mjs?v=151";
 import {evaluateCandidate,verifiedWalkingInsertion} from "./candidate-selection.mjs?v=151";
 import {verifiedQuestionRecovery} from "./segmented-native.mjs?v=151";
 import {businessWarnings} from "./business-context.mjs?v=16";
-export const PIPELINE_VERSION="ruwo-pipeline-6";
+import {precisionWarnings,correctProductSubset} from "./precision-v18.mjs?v=18";
+export const PIPELINE_VERSION="ruwo-pipeline-7";
 const questions=t=>(t.match(/[?？]/g)||[]).length;
 const quoted=t=>/["“”‘’「」『』]/u.test(t);
 async function translateBaseline({text,source,target,signal,translate,onRetry=()=>{}}){
@@ -46,5 +47,6 @@ async function translateBaseline({text,source,target,signal,translate,onRetry=()
 
 export async function translateWithQuality(request){
  const result=await translateBaseline(request);
- return {...result,warnings:[...new Set([...result.warnings,...businessWarnings({text:request.text,source:request.source,output:result.text})])]};
+ const corrected=correctProductSubset({text:request.text,source:request.source,output:result.text});
+ return {...result,text:corrected.text,changes:[...result.changes,...corrected.changes],warnings:[...new Set([...result.warnings,...businessWarnings({text:request.text,source:request.source,output:corrected.text}),...precisionWarnings({text:request.text,source:request.source,output:corrected.text})])]};
 }

@@ -30,13 +30,13 @@ export function createModelLoader({ workerFactory = () => new Worker(new URL("./
       return true;
     } catch { fail("이 브라우저에서 모델을 시작할 수 없습니다."); return false; }
   }
-  function translate({text,source,target}) {
+  function translate({text,source,target,variant}) {
     if (status !== "ready" || !worker || pending) return Promise.reject(new Error("모델이 준비되지 않았거나 사용 중입니다."));
     if (typeof text !== "string" || !text.trim() || Array.from(text).length > 200 || !["ko","zh-Hans"].includes(source) || !["ko","zh-Hans"].includes(target) || source === target) return Promise.reject(new Error("실험용 입력 조건을 확인하세요."));
     return new Promise((resolve,reject)=>{
       const id = ++sequence;
       pending = {id,resolve,reject,timer:setTimeout(()=>{ settle("번역 시간 초과"); fail("번역 시간 초과"); },120000)};
-      try { worker.postMessage({type:"translate",id,text,source,target}); } catch { settle("번역 요청 실패"); }
+      try { worker.postMessage({type:"translate",id,text,source,target,...(variant==="glossary"?{variant}:{})}); } catch { settle("번역 요청 실패"); }
     });
   }
   function cancel() { release(); emit("idle"); }

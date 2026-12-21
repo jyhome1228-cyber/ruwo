@@ -1,3 +1,4 @@
+import {glossaryHints} from "../../data/ruwo-glossary-v18.mjs?v=18";
 // Third-party ONNX conversion of Tencent's Apache-2.0 Hy-MT2 1.8B.
 // Experimental WebGPU ONLY; never imported by the public translator.
 export const HYMT = Object.freeze({
@@ -6,12 +7,14 @@ export const HYMT = Object.freeze({
  runtime:"https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
  device:"webgpu", maxNewTokens:512
 });
-export function hymtMessages({text,source,target}){
+export function hymtMessages({text,source,target,variant="base"}){
  if(typeof text!=="string"||!text.trim()||Array.from(text).length>200||!["ko","zh-Hans"].includes(source)||!["ko","zh-Hans"].includes(target)||source===target)
   throw new Error("실험용 입력 조건을 확인하세요.");
  const language=target==="ko"?"韩语":"简体中文";
  // Official single translation prompt structure; no reference, system context or post-edit.
- return [{role:"user",content:"将以下文本翻译成"+language+",注意只需要输出翻译后的结果,不要额外解释:\n\n"+text}];
+ const hints=variant==="glossary"?glossaryHints({text,source}):[];
+ const prefix=hints.length?"参考下面的翻译：\n"+hints.map(h=>h.from+" 翻译成 "+h.to).join("\n")+"\n\n":"";
+ return [{role:"user",content:prefix+"将以下文本翻译成"+language+",注意只需要输出翻译后的结果,不要额外解释:\n\n"+text}];
 }
 export function hymtOutput(output){
  const value=output?.[0]?.generated_text;

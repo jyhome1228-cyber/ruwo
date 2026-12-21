@@ -1,16 +1,18 @@
-import {createModelLoader} from "../engine/model-loader.mjs?v=151";
+import {createModelLoader} from "../engine/model-loader.mjs?v=18";
 import {createNativeTranslator} from "../engine/native-translator.mjs?v=151";
-import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=16";
+import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=18";
 import {runBenchmark,latencySummary} from "../engine/benchmark.mjs?v=151";
 import {PRACTICAL_CASES} from "../../data/practical-cases.mjs?v=1";
 import {HOLDOUT_V17} from "../../data/holdout-v17.mjs?v=17";
-import {HYMT} from "../engine/hymt-config.mjs?v=17";
+import {HYMT} from "../engine/hymt-config.mjs?v=18";
+import {precisionWarnings} from "../engine/precision-v18.mjs?v=18";
+import {glossaryHints} from "../../data/ruwo-glossary-v18.mjs?v=18";
 const $=id=>document.getElementById(id),native=createNativeTranslator();
 let busy=false,generation=0,rows=[],batchScope="",controller=null,gpu=false;
 const pair=()=>({source:$("direction").value,target:$("direction").value==="ko"?"zh-Hans":"ko"});
-const selected=()=>[...($("mode-native").checked?["chrome"]:[]),...($("mode-hy").checked?["hymt"]:[])];
+const selected=()=>[...($("mode-native").checked?["chrome"]:[]),...($("mode-hy").checked?["hymt"]:[]),...($("mode-glossary").checked?["hymt-glossary"]:[])];
 const bothNative=()=>native.ready("ko","zh-Hans")&&native.ready("zh-Hans","ko");
-const loader=createModelLoader({workerFactory:()=>new Worker(new URL("../engine/hymt-worker.js?v=17",import.meta.url),{type:"module"}),
+const loader=createModelLoader({workerFactory:()=>new Worker(new URL("../engine/hymt-worker.js?v=18",import.meta.url),{type:"module"}),
  onState:s=>{
  $("hy-status").textContent=({idle:"모델 미실행",loading:"모델 준비 중",ready:"Hy-MT2 준비 완료 (실제 번역 검증 전)",error:s.message||"모델 준비 실패"})[s.status];
  $("hy-progress").hidden=!(s.status==="loading"&&s.total>0);
@@ -25,9 +27,9 @@ function render(){
  for(const [id,s,t] of [["prepare-ko","ko","zh-Hans"],["prepare-zh","zh-Hans","ko"]])$(id).disabled=busy||!native.supported||!$("native-consent").checked||native.ready(s,t);
  $("native-consent").disabled=busy;
  $("single").disabled=busy||!valid||!ready||!$("native-consent").checked||!native.ready(pair().source,pair().target);
- $("batch").disabled=busy||!selected().length||selected().some(m=>m==="hymt"?!ready:!$("native-consent").checked||!bothNative());
+ $("batch").disabled=busy||!selected().length||selected().some(m=>m!=="chrome"?!ready:!$("native-consent").checked||!bothNative());
  $("export").disabled=busy||!rows.length;
- for(const id of ["direction","text","scope","mode-native","mode-hy"])$(id).disabled=busy;
+ for(const id of ["direction","text","scope","mode-native","mode-hy","mode-glossary"])$(id).disabled=busy;
 }
 async function checkGpu(){
  try{const a=await navigator.gpu?.requestAdapter();gpu=!!a;$("gpu-status").textContent=gpu?"WebGPU 어댑터 확인 — 실제 모델 실행은 별도 검증 필요":"이 브라우저에서 WebGPU를 사용할 수 없습니다. 다운로드는 시작하지 않습니다.";}
@@ -35,8 +37,8 @@ async function checkGpu(){
  render();
 }
 function stop(){generation++;controller?.abort();controller=null;loader.cancel();native.reset();busy=false;$("native-status").textContent="Chrome 준비 전";$("batch-status").textContent=rows.length?"중단됨 · "+rows.length+"개 결과 유지":"실행 전";render();}
-for(const id of ["hy-consent","native-consent","direction","text","scope","mode-native","mode-hy"])$(id).addEventListener(id==="text"?"input":"change",()=>{
- if(id==="text"||id==="direction")$("native-output").textContent=$("hy-output").textContent="실행 전";
+for(const id of ["hy-consent","native-consent","direction","text","scope","mode-native","mode-hy","mode-glossary"])$(id).addEventListener(id==="text"?"input":"change",()=>{
+ if(id==="text"||id==="direction")$("native-output").textContent=$("hy-output").textContent=$("glossary-output").textContent="실행 전";
  render();
 });
 $("hy-load").addEventListener("click",()=>loader.load($("hy-consent").checked));
@@ -49,19 +51,19 @@ for(const [id,source,target] of [["prepare-ko","ko","zh-Hans"],["prepare-zh","zh
 });
 async function translate(c,mode,signal){
  const start=performance.now(),request={text:c.text,source:c.source,target:c.target,signal};
- if(mode==="hymt"){const text=await loader.translate(request);return {text,ms:performance.now()-start};}
+ if(mode!=="chrome"){const hinted=mode==="hymt-glossary";const text=await loader.translate({...request,variant:hinted?"glossary":"base"});return {text,ms:performance.now()-start,warnings:precisionWarnings({...c,output:text}),changes:hinted?glossaryHints(c).map(h=>h.from+" → "+h.to):[]};}
  const q=await translateWithQuality({...request,translate:r=>native.translate(r)});return {...q,ms:performance.now()-start};
 }
 $("single").addEventListener("click",async()=>{
  const run=++generation;busy=true;controller=new AbortController();const signal=controller.signal,c={text:$("text").value,...pair()};render();
- $("native-output").textContent=$("hy-output").textContent="실행 중…";
- try{for(const [m,id] of [["chrome","native-output"],["hymt","hy-output"]])try{const r=await translate(c,m,signal);if(run!==generation)return;$(id).textContent=r.text+"\n("+Math.round(r.ms)+"ms)"+(r.warnings?.length?"\n검토: "+r.warnings.join(", "):"");}catch(e){if(run===generation)$(id).textContent="실행 실패: "+String(e.message||e);}}
+ $("native-output").textContent=$("hy-output").textContent=$("glossary-output").textContent="실행 중…";
+ try{for(const [m,id] of [["chrome","native-output"],["hymt","hy-output"],["hymt-glossary","glossary-output"]])try{const r=await translate(c,m,signal);if(run!==generation)return;$(id).textContent=r.text+"\n("+Math.round(r.ms)+"ms)"+(r.warnings?.length?"\n검토: "+r.warnings.join(", "):"");}catch(e){if(run===generation)$(id).textContent="실행 실패: "+String(e.message||e);}}
  finally{if(run===generation){busy=false;controller=null;render();}}
 });
 const scopeCases=scope=>scope==="practical"?PRACTICAL_CASES:scope==="fresh"?HOLDOUT_V17:HOLDOUT_V17.filter(c=>c.id.endsWith("-01-K")||c.id.endsWith("-01-Z")).slice(0,10);
 function appendRow(row){
  const item=document.createElement("article");item.className="lab-result";
- for(const line of [row.id+" · "+row.mode+" · "+row.status,"원문: "+row.text,"참조: "+row.reference,"출력: "+(row.output||row.error||""),row.ms===null?"시간 미측정":Math.round(row.ms)+"ms",...(row.warnings||[])]){const p=document.createElement("p");p.textContent=line;item.append(p);}
+ for(const line of [row.id+" · "+row.mode+" · "+row.status,"원문: "+row.text,"참조: "+row.reference,"출력: "+(row.output||row.error||""),row.ms===null?"시간 미측정":Math.round(row.ms)+"ms",...(row.changes||[]).map(c=>"용어/변경: "+c),...(row.warnings||[])]){const p=document.createElement("p");p.textContent=line;item.append(p);}
  if(row.status==="ok"){const label=document.createElement("label");label.textContent="의미 품질 판정 ";const select=document.createElement("select");select.className="field";for(const [v,t] of [["unreviewed","미평가"],["pass","통과"],["minor","개선 필요"],["fail","불합격"]]){const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);}select.addEventListener("change",()=>{row.review=select.value;});label.append(select);item.append(label);}
  $("results").append(item);
 }
@@ -70,5 +72,5 @@ $("batch").addEventListener("click",async()=>{
  try{await runBenchmark({cases,modes,isCurrent:()=>run===generation,translate:(c,m)=>translate(c,m,signal),onRow:(row,n)=>{rows.push(row);appendRow(row);$("batch-progress").value=n;$("batch-status").textContent=n+" / "+$("batch-progress").max+" 실행";}});if(run===generation){const summary=modes.map(m=>{const rs=rows.filter(r=>r.mode===m),ok=rs.filter(r=>r.status==="ok"),timing=latencySummary(ok.map(r=>r.ms));return m+": 성공 "+ok.length+"/"+rs.length+(timing?", 평균 "+timing.mean+"ms, P95 "+timing.p95+"ms":"");});$("batch-status").textContent="실행 완료 · "+summary.join(" | ");}}
  finally{if(run===generation){busy=false;controller=null;render();}}
 });
-$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v17-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({model:HYMT,scope:batchScope,createdAt:new Date().toISOString(),rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ruwo-hymt-v18-benchmark.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 window.addEventListener("pagehide",stop);render();checkGpu();
