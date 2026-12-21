@@ -1,4 +1,4 @@
-export function createBergamotTranslator({workerFactory=()=>new Worker(new URL('./bergamot/worker.js?v=29',import.meta.url)),onState=()=>{}}={}){
+export function createBergamotTranslator({workerFactory=()=>new Worker(new URL('./bergamot/worker.js?v=31',import.meta.url)),onState=()=>{}}={}){
  let worker=null,pair=null,prepared=false,pending=null,serial=0;
  const supported=typeof WebAssembly==='object'&&typeof Worker==='function';
  function reset(reason=new DOMException('취소됨','AbortError')){
@@ -24,14 +24,14 @@ export function createBergamotTranslator({workerFactory=()=>new Worker(new URL('
   reset();
   worker=workerFactory();pair=key;
   worker.onmessage=({data})=>{
-   if(data.type==='progress'&&pending){onState({status:'loading',loaded:data.loaded,total:data.total});return;}
+   if(data.type==='progress'&&pending){onState({status:'loading',loaded:data.loaded,total:data.total,stage:data.stage});return;}
    if(!pending||pending.id!==data.id)return;
    if(data.type==='error'){reset(new Error(data.message));return;}
    const p=pending;pending=null;p.finish(null,data.text);
   };
   worker.onerror=e=>{e.preventDefault?.();reset(new Error(e.message||'WASM 실행 실패'));};
   worker.onmessageerror=()=>reset(new Error('엔진 메시지 오류'));
-  await request({type:'load',source,target},signal,240000);prepared=true;
+  await request({type:'load',source,target},signal,480000);prepared=true;
  }
  async function translate({text,source,target,signal}){
   if(!prepared||pair!==source+'|'+target)throw new Error('모델 준비 필요');

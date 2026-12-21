@@ -60,6 +60,12 @@ try{
  await run("ko","다같이 망하자",/^大家一起完蛋吧。$/u,"phrase");
  await run("zh-Hans","吃饭了吗？",/^밥 먹었어\?$/u,"phrase");
  for(const [source,text,expect] of cases)await run(source,text,expect,"ai");
+ // Actual reported sentence, then switch across both neural directions again.
+ await run("zh-Hans","骄傲的人,看看邮件。",/[가-힣]/u,"ai");
+ const warmedAssets=assetRequests;
+ await run("ko","모델을 다시 불러오는지 확인합니다.",/[\u3400-\u9fff]/u,"ai");
+ await run("zh-Hans","请在明天上午检查邮件。",/[가-힣]/u,"ai");
+ assert.equal(assetRequests,warmedAssets,"verified model files must be reused after changing directions");
  const assetsBefore=assetRequests;
  await run(...cases[0],"cache");
  assert.equal(assetRequests,assetsBefore,"exact cache must not fetch a model after language switch");
@@ -69,5 +75,5 @@ try{
  await page.locator("#tone-select").selectOption("1");
  assert.equal(await page.locator("#translation-result").innerText(),"请问您今天有什么安排？");
  assert.equal(externalTranslations.length,0);
- console.log(JSON.stringify({engine,status:"passed",cases:15,swapChecks:3,externalTranslationRequests:externalTranslations.length}));
+ console.log(JSON.stringify({engine,status:"passed",cases:18,swapChecks:3,modelCacheReuse:true,externalTranslationRequests:externalTranslations.length}));
 }finally{await browser.close();}

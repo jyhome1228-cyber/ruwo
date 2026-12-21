@@ -1,6 +1,6 @@
 import {languages} from "../../data/languages.mjs?v=151";
 import {createState,setSource,setTarget,swapLanguages,setText,countCharacters} from "./translation-state.mjs?v=30";
-import {createBergamotTranslator} from "../engine/bergamot-translator.mjs?v=29";
+import {createBergamotTranslator} from "../engine/bergamot-translator.mjs?v=31";
 import {improveBergamot} from "../engine/bergamot-quality.mjs?v=27";
 import {translateWithQuality,PIPELINE_VERSION} from "../engine/translation-pipeline.mjs?v=22";
 import {lookupTrade,repairTrade} from "../engine/trade-phrases.mjs?v=30";
@@ -36,7 +36,10 @@ let state=createState(source.value,input.value),busy=false,seq=0,controller=null
 const memory=createTranslationCache(),toneWrap=$("tone-wrap"),toneSelect=$("tone-select");
 function setAlternatives(rows=[]){alternatives=rows;toneWrap.hidden=rows.length<2;toneSelect.innerHTML="";if(rows.length>1){for(const [i,row] of rows.entries()){const option=document.createElement("option");option.value=String(i);option.textContent=row.label;toneSelect.append(option);}toneSelect.value="0";}}
 const engine=createBergamotTranslator({onState:s=>{
- if(busy&&s.status==="loading")status.textContent="자체 모델 준비: "+Math.round(s.loaded/s.total*100)+"% · "+Math.round(s.loaded/1e6)+" / "+Math.round(s.total/1e6)+"MB";
+ if(busy&&s.status==="loading"){
+  const action=s.stage==="retry"?"모델 연결 재시도":s.stage==="initializing"?"모델 초기화":s.stage==="cache"?"저장된 모델 불러오는 중":"모델 다운로드";
+  status.textContent=action+" · "+Math.floor(s.loaded/s.total*100)+"% · "+(s.loaded/1e6).toFixed(1)+" / "+Math.round(s.total/1e6)+"MB";
+ }
 }});
 function idleStatus(){
  if(countCharacters(state.text)>200)return "원문은 200자 이내로 입력해 주세요.";

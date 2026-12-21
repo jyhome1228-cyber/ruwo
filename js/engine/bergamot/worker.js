@@ -1,35 +1,16 @@
 /* RUWO's local translation worker. The upstream runtime is vendored under MPL-2.0. */
-importScripts('./runtime.js','./manifest.js');
+importScripts('./runtime.js','./manifest.js','./asset-loader.js?v=31');
 const BASE='https://firefox-settings-attachments.cdn.mozilla.net/';
 const CACHE='ruwo-bergamot-2.1-wasm3';
+const loadAsset=createAssetLoader({base:BASE,mirror:'https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/9120b81445cc26b3a2f0dc05eca893e5a089da83/',cacheName:CACHE});
 let runtime,models,service,activePair,busy=false;
-async function loadAsset(entry){
- const url=BASE+entry.location;
- let cache;try{cache=await caches.open(CACHE);}catch{}
- let response;try{response=await cache?.match(url);}catch{}
- if(!response){
-  const urls=['https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/9120b81445cc26b3a2f0dc05eca893e5a089da83/'+entry.filename,url];
-  let last;
-  for(const candidate of urls){
-   try{const r=await fetch(candidate,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('HTTP '+r.status);response=r;break;}catch(e){last=e;}
-  }
-  if(!response)throw new Error('모델 파일 다운로드 실패: '+entry.filename+' ('+String(last?.message||last)+')');
- }
- if(!response.ok)throw new Error('모델 다운로드 HTTP '+response.status);
- const data=await response.arrayBuffer();
- if(data.byteLength!==entry.size)throw new Error('모델 파일 크기 불일치');
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
- if(hash!==entry.hash){try{await cache?.delete(url);}catch{}throw new Error('모델 무결성 검사 실패');}
- try{if(cache&&!await cache.match(url))await cache.put(url,new Response(data));}catch{}
- return data;
-}
 const CONFIG=['beam-size: 1','normalize: 1.0','word-penalty: 0','max-length-break: 128','mini-batch-words: 1024','workspace: 128','max-length-factor: 2.0','skip-cost: true','cpu-threads: 0','quiet: true','quiet-translation: true','gemm-precision: int8shiftAlphaAll','alignment: soft'].join('\n')+'\n';
 async function buildModel(pair,source,target,progress){
  const allocated={};
  const allocate=async entry=>{
-  const bytes=await loadAsset(entry);
+  const bytes=await loadAsset(entry,(n,stage)=>progress(entry,n,stage));
   const block=new runtime.AlignedMemory(bytes.byteLength,entry.type==='model'?256:64);
-  block.getByteArrayView().set(new Uint8Array(bytes));allocated[entry.type]=block;progress(entry.size);
+  block.getByteArrayView().set(new Uint8Array(bytes));allocated[entry.type]=block;progress(entry,entry.size,"verified");
  };
  // One large weights download plus the smaller vocabulary/lexicon files.
  // Model pairs remain sequential, bounding peak RAM.
@@ -38,14 +19,23 @@ async function buildModel(pair,source,target,progress){
  const vocabs=new runtime.AlignedMemoryList();
  if(allocated.vocab)vocabs.push_back(allocated.vocab);
  else {vocabs.push_back(allocated.srcvocab);vocabs.push_back(allocated.trgvocab);}
+ progress(null,0,"initializing");
  return new runtime.TranslationModel(source,target,CONFIG,allocated.model,allocated.lex,vocabs,null);
 }
 async function prepare(source,target){
  const pair=source==='ko'&&target==='zh-Hans'?['koen','enzh']:source==='zh-Hans'&&target==='ko'?['zhen','enko']:null;
  if(!pair)throw new Error('지원하지 않는 언어');
  const total=RUWO_ASSETS.wasm.size+pair.flatMap(p=>RUWO_ASSETS.pairs[p]).reduce((n,x)=>n+x.size,0);
- let loaded=0;const progress=n=>{loaded+=n;postMessage({type:'progress',loaded,total});};
- const wasmBinary=await loadAsset(RUWO_ASSETS.wasm);progress(wasmBinary.byteLength);
+ const amounts=new Map();let last=0;
+ const progress=(entry,n,stage)=>{
+  if(entry)amounts.set(entry.filename,n);
+  const loaded=[...amounts.values()].reduce((a,b)=>a+b,0);
+  const now=Date.now();
+  if((stage==="download"||stage==="cache")&&now-last<100&&loaded!==total)return;
+  last=now;postMessage({type:'progress',loaded,total,stage});
+ };
+ const wasmBinary=await loadAsset(RUWO_ASSETS.wasm,(n,stage)=>progress(RUWO_ASSETS.wasm,n,stage));
+ progress(RUWO_ASSETS.wasm,wasmBinary.byteLength,"initializing");
  runtime=await new Promise((resolve,reject)=>{const m=loadBergamot({wasmBinary,INITIAL_MEMORY:41943040,print:()=>{},onAbort:()=>reject(new Error('WASM 초기화 실패')),onRuntimeInitialized:()=>queueMicrotask(()=>resolve(m))});});
  models=[await buildModel(pair[0],source,'en',progress),await buildModel(pair[1],'en',target,progress)];
  service=new runtime.BlockingService({cacheSize:0});activePair=source+'|'+target;
