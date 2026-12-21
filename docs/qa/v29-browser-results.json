@@ -1,0 +1,294 @@
+{
+  "run": 50769628983,
+  "commit": "2fb26d7dd166bb9835831c0558fb97cb04a6d059",
+  "results": [
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "밥 먹었어?",
+      "output": "你吃饭了吗？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 71,
+      "route": "phrase"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "다같이 망하자",
+      "output": "大家一起完蛋吧。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 54,
+      "route": "phrase"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "zh-Hans",
+      "text": "吃饭了吗？",
+      "output": "밥 먹었어?",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 50,
+      "route": "phrase"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 5.71초",
+      "elapsedMs": 5765,
+      "route": "ai"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.28초",
+      "elapsedMs": 338,
+      "route": "ai"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 4.43초",
+      "elapsedMs": 4506,
+      "route": "ai"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.29초",
+      "elapsedMs": 350,
+      "route": "ai"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 이전 결과",
+      "elapsedMs": 61,
+      "route": "cache"
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "source": "ko",
+      "text": "오늘 뭐 해?",
+      "output": "你今天干嘛呢？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 66,
+      "route": "phrase"
+    },
+    {
+      "engine": "firefox",
+      "status": "passed",
+      "cases": 9,
+      "externalTranslationRequests": 0
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "밥 먹었어?",
+      "output": "你吃饭了吗？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 45,
+      "route": "phrase"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "다같이 망하자",
+      "output": "大家一起完蛋吧。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 41,
+      "route": "phrase"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "zh-Hans",
+      "text": "吃饭了吗？",
+      "output": "밥 먹었어?",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 38,
+      "route": "phrase"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 3.22초",
+      "elapsedMs": 3264,
+      "route": "ai"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.04초",
+      "elapsedMs": 76,
+      "route": "ai"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 3.54초",
+      "elapsedMs": 3575,
+      "route": "ai"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.04초",
+      "elapsedMs": 76,
+      "route": "ai"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 이전 결과",
+      "elapsedMs": 30,
+      "route": "cache"
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "source": "ko",
+      "text": "오늘 뭐 해?",
+      "output": "你今天干嘛呢？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 40,
+      "route": "phrase"
+    },
+    {
+      "engine": "chromium",
+      "status": "passed",
+      "cases": 9,
+      "externalTranslationRequests": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "밥 먹었어?",
+      "output": "你吃饭了吗？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 535,
+      "route": "phrase"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "다같이 망하자",
+      "output": "大家一起完蛋吧。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 39,
+      "route": "phrase"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "zh-Hans",
+      "text": "吃饭了吗？",
+      "output": "밥 먹었어?",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 34,
+      "route": "phrase"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 2.83초",
+      "elapsedMs": 2857,
+      "route": "ai"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "배송비는 5,000원입니다.",
+      "output": "运费5,000韩元。",
+      "status": "자체 번역 완료 · 0.05초",
+      "elapsedMs": 108,
+      "route": "ai"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "zh-Hans",
+      "text": "你好，今天的天气真好。",
+      "output": "안녕하세요, 오늘은 날씨가 좋습니다.",
+      "status": "자체 번역 완료 · 2.41초",
+      "elapsedMs": 2458,
+      "route": "ai"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "zh-Hans",
+      "text": "我还没有付款。",
+      "output": "나는 아직 돈을 지불하지 않았다.",
+      "status": "자체 번역 완료 · 0.05초",
+      "elapsedMs": 106,
+      "route": "ai"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "내일 오후 3시까지 견적서를 보내 주세요.",
+      "output": "请在明天下午3点之前给我们发报价。",
+      "status": "자체 번역 완료 · 0.01초 미만 · 이전 결과",
+      "elapsedMs": 16,
+      "route": "cache"
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "source": "ko",
+      "text": "오늘 뭐 해?",
+      "output": "你今天干嘛呢？",
+      "status": "자체 번역 완료 · 0.01초 미만 · 회화 표현",
+      "elapsedMs": 63,
+      "route": "phrase"
+    },
+    {
+      "engine": "webkit",
+      "status": "passed",
+      "cases": 9,
+      "externalTranslationRequests": 0
+    }
+  ]
+}

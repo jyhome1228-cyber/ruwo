@@ -1,0 +1,133 @@
+{
+  "environment": "Node worker WASM actual inference vs reviewed exact lookup",
+  "results": [
+    {
+      "source": "ko",
+      "text": "다같이 망하자",
+      "prior": "让我们一起搞砸。",
+      "reviewed": "大家一起完蛋吧。",
+      "modelMs": 1671.842411,
+      "phraseMs": 0.11269799999990937
+    },
+    {
+      "source": "ko",
+      "text": "밥 먹었어?",
+      "prior": "你吃吗?",
+      "reviewed": "你吃饭了吗？",
+      "modelMs": 67.13953399999991,
+      "phraseMs": 0.04444000000057713
+    },
+    {
+      "source": "ko",
+      "text": "나 오늘 현타 왔어",
+      "prior": "我今天在这里。",
+      "reviewed": "我今天突然感觉自己被现实打醒了。",
+      "modelMs": 71.92592199999945,
+      "phraseMs": 0.025266999999985273
+    },
+    {
+      "source": "ko",
+      "text": "눈치 좀 챙겨",
+      "prior": "小心。",
+      "reviewed": "有点眼力见儿吧。",
+      "modelMs": 44.665218000000095,
+      "phraseMs": 0.027636000000711647
+    },
+    {
+      "source": "ko",
+      "text": "최소 주문 수량이 어떻게 되나요?",
+      "prior": "最低订单数量是多少?",
+      "reviewed": "请问最低起订量是多少？",
+      "modelMs": 86.40467099999933,
+      "phraseMs": 0.027960000000348373
+    },
+    {
+      "source": "ko",
+      "text": "입금 확인 부탁드립니다",
+      "prior": "请确认押金。",
+      "reviewed": "请确认款项是否到账。",
+      "modelMs": 74.31176500000038,
+      "phraseMs": 0.027366000000256463
+    },
+    {
+      "source": "ko",
+      "text": "오늘 뭐 해?",
+      "prior": "你今天在干什么?",
+      "reviewed": "你今天干嘛呢？",
+      "modelMs": 66.26207000000068,
+      "phraseMs": 0.13253699999950186
+    },
+    {
+      "source": "ko",
+      "text": "그건 좀 아닌 것 같아",
+      "prior": "我不认为这是一点点。",
+      "reviewed": "我觉得那样不太合适。",
+      "modelMs": 153.4915860000001,
+      "phraseMs": 0.10844300000007934
+    },
+    {
+      "source": "zh-Hans",
+      "text": "吃饭了吗？",
+      "prior": "아직 먹어본 적이 있나요?",
+      "reviewed": "밥 먹었어?",
+      "modelMs": 987.3170380000001,
+      "phraseMs": 0.0703430000003209
+    },
+    {
+      "source": "zh-Hans",
+      "text": "你今天干嘛呢？",
+      "prior": "오늘 뭐하는 일?",
+      "reviewed": "오늘 뭐 해?",
+      "modelMs": 43.426400999999714,
+      "phraseMs": 0.02135999999973137
+    },
+    {
+      "source": "zh-Hans",
+      "text": "有点眼力见儿吧",
+      "prior": "약간의 눈.",
+      "reviewed": "눈치 좀 챙겨.",
+      "modelMs": 41.553405999999995,
+      "phraseMs": 0.020661999999902037
+    },
+    {
+      "source": "zh-Hans",
+      "text": "请确认款项是否到账",
+      "prior": "결제가 계좌에 있는지 확인하십시오.",
+      "reviewed": "입금 확인 부탁드립니다.",
+      "modelMs": 53.319336000000476,
+      "phraseMs": 0.012717999999949825
+    },
+    {
+      "source": "zh-Hans",
+      "text": "请问最低起订量是多少？",
+      "prior": "최소 주문 금액은 얼마입니까?",
+      "reviewed": "최소 주문 수량이 어떻게 되나요?",
+      "modelMs": 47.05008999999973,
+      "phraseMs": 0.016630999999506457
+    },
+    {
+      "source": "zh-Hans",
+      "text": "请问今天可以发货吗？",
+      "prior": "오늘 배송할 수 있나요?",
+      "reviewed": "오늘 출고 가능한가요?",
+      "modelMs": 36.46407399999953,
+      "phraseMs": 0.018731000000116182
+    },
+    {
+      "source": "zh-Hans",
+      "text": "回头见",
+      "prior": "다시 보자.",
+      "reviewed": "나중에 봐.",
+      "modelMs": 26.169976000000133,
+      "phraseMs": 0.012785000000803848
+    },
+    {
+      "source": "zh-Hans",
+      "text": "我不太清楚",
+      "prior": "모르겠어요.",
+      "reviewed": "잘 모르겠어.",
+      "modelMs": 31.327126000000135,
+      "phraseMs": 0.012032999999973981
+    }
+  ]
+}
