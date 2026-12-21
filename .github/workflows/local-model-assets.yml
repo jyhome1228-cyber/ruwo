@@ -1,0 +1,40 @@
+name: Publish RUWO model assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/local-model-assets.yml"
+      - "js/engine/bergamot/manifest.js"
+      - "scripts/fetch-bergamot-assets.py"
+permissions:
+  contents: write
+concurrency:
+  group: ruwo-model-assets
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify model assets
+        run: |
+          python3 scripts/fetch-bergamot-assets.py "$RUNNER_TEMP/ruwo-model-assets"
+          cp js/engine/bergamot/LICENSE "$RUNNER_TEMP/ruwo-model-assets/LICENSE"
+          cp js/engine/bergamot/manifest.js "$RUNNER_TEMP/ruwo-model-assets/manifest.js"
+      - name: Publish fixed model files to separate branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin model-assets-v27; then
+            git fetch origin model-assets-v27
+            git switch -c model-assets-v27 FETCH_HEAD
+          else
+            git switch --orphan model-assets-v27
+          fi
+          cp -r "$RUNNER_TEMP/ruwo-model-assets/." .
+          git add .
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish verified RUWO Bergamot model assets"
+          git push origin HEAD:refs/heads/model-assets-v27

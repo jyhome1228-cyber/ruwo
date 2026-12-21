@@ -1,6 +1,6 @@
 import {languages} from "../../data/languages.mjs?v=151";
 import {createState,setSource,setTarget,swapLanguages,setText,countCharacters} from "./translation-state.mjs?v=151";
-import {createBergamotTranslator} from "../engine/bergamot-translator.mjs?v=27";
+import {createBergamotTranslator} from "../engine/bergamot-translator.mjs?v=28";
 import {improveBergamot} from "../engine/bergamot-quality.mjs?v=27";
 import {translateWithQuality,PIPELINE_VERSION} from "../engine/translation-pipeline.mjs?v=22";
 import {QUALITY_VERSION} from "../engine/quality.mjs?v=151";

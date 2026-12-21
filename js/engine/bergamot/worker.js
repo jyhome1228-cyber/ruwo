@@ -7,7 +7,14 @@ async function loadAsset(entry){
  const url=BASE+entry.location;
  let cache;try{cache=await caches.open(CACHE);}catch{}
  let response;try{response=await cache?.match(url);}catch{}
- if(!response)response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!response){
+  const urls=[new URL('./models/'+entry.filename,self.location.href).href,'https://raw.githubusercontent.com/jyhome1228-cyber/ruwo/model-assets-v27/'+entry.filename,url];
+  let last;
+  for(const candidate of urls){
+   try{const r=await fetch(candidate,{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error('HTTP '+r.status);response=r;break;}catch(e){last=e;}
+  }
+  if(!response)throw new Error('모델 파일 다운로드 실패: '+entry.filename+' ('+String(last?.message||last)+')');
+ }
  if(!response.ok)throw new Error('모델 다운로드 HTTP '+response.status);
  const data=await response.arrayBuffer();
  if(data.byteLength!==entry.size)throw new Error('모델 파일 크기 불일치');

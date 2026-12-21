@@ -1,4 +1,4 @@
-export function createBergamotTranslator({workerFactory=()=>new Worker(new URL('./bergamot/worker.js?v=27',import.meta.url)),onState=()=>{}}={}){
+export function createBergamotTranslator({workerFactory=()=>new Worker(new URL('./bergamot/worker.js?v=28',import.meta.url)),onState=()=>{}}={}){
  let worker=null,pair=null,prepared=false,pending=null,serial=0;
  const supported=typeof WebAssembly==='object'&&typeof Worker==='function';
  function reset(reason=new DOMException('취소됨','AbortError')){
