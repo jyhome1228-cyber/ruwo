@@ -9,8 +9,8 @@ export function setTarget(state, target) {
   return setSource(state, oppositeLanguage(target));
 }
 export function swapLanguages(state) {
-  // Preserve original input until an actual translation result exists.
-  return setSource(state, state.target);
+  // Move the visible translation into the input; never label the old source as a new translation.
+  return { ...setSource(state, state.target), text: state.result || state.text };
 }
 export function setText(state, text) {
   return { ...state, text: String(text), result: null };

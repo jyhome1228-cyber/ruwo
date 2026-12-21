@@ -1,8 +1,9 @@
 import {languages} from "../../data/languages.mjs?v=151";
-import {createState,setSource,setTarget,swapLanguages,setText,countCharacters} from "./translation-state.mjs?v=151";
+import {createState,setSource,setTarget,swapLanguages,setText,countCharacters} from "./translation-state.mjs?v=30";
 import {createBergamotTranslator} from "../engine/bergamot-translator.mjs?v=29";
 import {improveBergamot} from "../engine/bergamot-quality.mjs?v=27";
 import {translateWithQuality,PIPELINE_VERSION} from "../engine/translation-pipeline.mjs?v=22";
+import {lookupTrade,repairTrade} from "../engine/trade-phrases.mjs?v=30";
 import {lookupPhrase} from "../engine/conversation-phrases.mjs?v=29";
 import {createTranslationCache} from "../engine/translation-cache.mjs?v=29";
 import {QUALITY_VERSION} from "../engine/quality.mjs?v=151";
@@ -39,13 +40,14 @@ const engine=createBergamotTranslator({onState:s=>{
 }});
 function idleStatus(){
  if(countCharacters(state.text)>200)return "원문은 200자 이내로 입력해 주세요.";
+ if(lookupTrade(state))return "RUWO 자체 번역 · 전문 표현 즉시 번역";
  if(lookupPhrase(state))return "RUWO 자체 번역 · 회화 표현 즉시 번역";
  if(memory.get(state))return "RUWO 자체 번역 · 이전 결과 즉시 사용";
  if(!engine.supported)return "WebAssembly와 Web Worker를 지원하는 최신 브라우저가 필요합니다.";
  return engine.ready(state.source,state.target)?"자체 번역 준비 완료 · 원문 외부 전송 없음":"RUWO 자체 번역 · 최초 방향별 약 111MB 모델 다운로드 · 원문 외부 전송 없음";
 }
 if(legacyConsent){const oldLabel=legacyConsent.closest("label");if(oldLabel)oldLabel.hidden=true;else legacyConsent.hidden=true;}
-function render(){source.value=state.source;target.value=state.target;input.lang=state.source;label.textContent=languages[state.source].inputLabel;if(input.value!==state.text)input.value=state.text;count.textContent=countCharacters(state.text)+" / 200자";clear.disabled=!state.text;result.textContent=state.result||"번역 결과가 여기에 표시됩니다.";result.lang=state.result?state.target:"ko";submit.disabled=(!engine.supported&&!lookupPhrase(state)&&!memory.get(state))||busy||!state.text.trim()||countCharacters(state.text)>200;copy.disabled=!state.result||busy;if(fallbackCancel)fallbackCancel.hidden=!busy;submit.textContent=busy?"번역 중…":"번역하기";}
+function render(){source.value=state.source;target.value=state.target;input.lang=state.source;label.textContent=languages[state.source].inputLabel;if(input.value!==state.text)input.value=state.text;count.textContent=countCharacters(state.text)+" / 200자";clear.disabled=!state.text;result.textContent=state.result||"번역 결과가 여기에 표시됩니다.";result.lang=state.result?state.target:"ko";submit.disabled=(!engine.supported&&!lookupTrade(state)&&!lookupPhrase(state)&&!memory.get(state))||busy||!state.text.trim()||countCharacters(state.text)>200;copy.disabled=!state.result||busy;if(fallbackCancel)fallbackCancel.hidden=!busy;submit.textContent=busy?"번역 중…":"번역하기";}
 function change(next){seq++;controller?.abort();controller=null;busy=false;state=next;setAlternatives();status.textContent=idleStatus();render();}
 source.addEventListener("change",()=>change(setSource(state,source.value)));target.addEventListener("change",()=>change(setTarget(state,target.value)));swap.addEventListener("click",()=>change(swapLanguages(state)));input.addEventListener("input",()=>change(setText(state,input.value)));clear.addEventListener("click",()=>{change(setText(state,""));input.focus();});
 toneSelect.addEventListener("change",()=>{const chosen=alternatives[Number(toneSelect.value)];if(chosen&&!busy){state={...state,result:chosen.text};render();}});
@@ -56,19 +58,20 @@ submit.addEventListener("click",async()=>{
  busy=true;state={...state,result:null};setAlternatives();status.textContent="번역 준비 중…";render();
  try{
   let quality=memory.get(request),route=quality?"cache":"ai",prepareMs=0,start=begun;
+  if(!quality){quality=lookupTrade(request);if(quality)route="trade";}
   if(!quality){quality=lookupPhrase(request);if(quality)route="phrase";}
   if(!quality){
    await engine.prepare(request.source,request.target,{signal});if(id!==seq)return;
    status.textContent="번역 중…";start=performance.now();prepareMs=start-begun;
    const base=await translateWithQuality({...request,signal,translate:r=>engine.translate(r),onRetry:()=>{if(id===seq)status.textContent="누락 의심 문장 추가 검사 중…";}});
-   const corrected=improveBergamot({...request,output:base.text});quality={...base,text:corrected.text,changes:[...base.changes,...corrected.changes],warnings:[...new Set([...base.warnings,...corrected.warnings])]};
+   const corrected=improveBergamot({...request,output:base.text});const trade=repairTrade({...request,output:corrected.text});quality={...base,text:trade.text,changes:[...base.changes,...corrected.changes,...trade.changes],warnings:[...new Set([...base.warnings,...corrected.warnings])]};
   }
   if(id!==seq)return;
   const totalMs=performance.now()-begun,ms=performance.now()-start;
   if(route!=="cache"&&!quality.warnings.length)memory.set(request,quality);
   state={...state,result:quality.text};setAlternatives(quality.alternatives);
-  recordQA({...request,status:"ok",engine:route==="ai"?"ruwo-bergamot":route==="phrase"?"ruwo-phrase":"ruwo-cache",output:quality.text,raw:quality.raw,changes:quality.changes,warnings:quality.warnings,retry:quality.retry,qualityVersion:quality.version,pipelineVersion:quality.pipelineVersion,ms,prepareMs,totalMs});
-  status.textContent="자체 번역 완료 · "+(totalMs<10?"0.01초 미만":(totalMs/1000).toFixed(2)+"초")+(route==="cache"?" · 이전 결과":route==="phrase"?" · 회화 표현":"")+(quality.warnings.length?" · 검토 필요: "+quality.warnings.join(", "):"");
+  recordQA({...request,status:"ok",engine:route==="ai"?"ruwo-bergamot":route==="phrase"?"ruwo-phrase":route==="trade"?"ruwo-trade":"ruwo-cache",output:quality.text,raw:quality.raw,changes:quality.changes,warnings:quality.warnings,retry:quality.retry,qualityVersion:quality.version,pipelineVersion:quality.pipelineVersion,ms,prepareMs,totalMs});
+  status.textContent="자체 번역 완료 · "+(totalMs<10?"0.01초 미만":(totalMs/1000).toFixed(2)+"초")+(route==="cache"?" · 이전 결과":route==="phrase"?" · 회화 표현":route==="trade"?" · 전문 표현":"")+(quality.warnings.length?" · 검토 필요: "+quality.warnings.join(", "):"");
  }catch(e){if(id===seq){status.textContent="자체 번역 실패: "+String(e.message||e)+" · 인터넷 연결과 기기 메모리를 확인하고 다시 시도해 주세요.";recordQA({...request,status:"error",engine:"ruwo-bergamot",error:String(e.message||e)});}}
  finally{if(id===seq){busy=false;controller=null;render();}}
 });

@@ -28,3 +28,11 @@ test("count Unicode code points including whitespace and line breaks", () => {
   assert.equal(countCharacters("A 😀\n"), 4);
   assert.equal(countCharacters("e\u0301"), 2);
 });
+test("swap moves the visible translation (including selected tone) to the source without truncating it",()=>{
+ const initial={...createState("ko","밥 먹었어?"),result:"您吃过饭了吗？"};
+ assert.deepEqual(swapLanguages(initial),{source:"zh-Hans",target:"ko",text:"您吃过饭了吗？",result:null});
+ const reverse={...createState("zh-Hans","你好"),result:"안녕하세요."};
+ assert.equal(swapLanguages(reverse).text,"안녕하세요.");
+ const long="中".repeat(201);
+ assert.equal(swapLanguages({...initial,result:long}).text,long);
+});
