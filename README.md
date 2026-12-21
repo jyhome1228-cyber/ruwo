@@ -5,7 +5,7 @@ Korean–Chinese AI translation platform. Be yourself in any language.
 어떤 언어로도 나답게.
 
 ## 개발 상태
-S11 품질 개선 1차: 원문 문맥 조건 기반 제한적 후처리 및 검토 경고를 메인과 검증실에 공통 적용. 실제 60건 후처리 재평가 및 독립 검증 대기. 유료 API 없음.
+v16 1차: 원본 디자인과 Chrome 무료 번역 유지. 실무 고위험 의미 경고 추가, 검증실에 자동 미채택 문맥 명확화 후보 G 추가. 기존 공개 v15.1에서 동일 80개 문장 두 모드 160회 실제 실행 성공. 의미 정확도는 개선 검증 중이며 새 기반 모델을 공개 엔진으로 교체하지 않음. [2026-12-21 검수 기록](docs/qa/2026-12-21-engine-review.md).
 
 ## 기술 및 구조
 HTML, CSS, Vanilla JavaScript 기반 MPA. 빌드 도구 없음. 실험용 엔진 모듈만 버전 고정 외부 라이브러리를 지연 로딩하며 공개 UI에는 미연결.
@@ -22,7 +22,7 @@ HTML, CSS, Vanilla JavaScript 기반 MPA. 빌드 도구 없음. 실험용 엔진
 
 ## 실행
 프로젝트 상위 폴더에서 `python3 -m http.server 8000` 실행 후 `http://localhost:8000/ruwo/` 접속 (폴더명이 ruwo인 경우).
-GitHub Pages 예정 주소: https://kimdanbi1226.github.io/ruwo/
+개발 저장소 GitHub Pages 예정 주소: https://jyhome1228-cyber.github.io/ruwo/
 배포 설정 및 실제 접속 검증은 별도 진행.
 
 ## 로컬 상태 테스트

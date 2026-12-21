@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/components.css">
 <link rel="stylesheet" href="../css/pages/engine-lab.css">
-<script type="module" src="../js/pages/engine-lab.js?v=151-practical2"></script>
+<script type="module" src="../js/pages/engine-lab.js?v=16"></script>
 </head>
 <body>
 <main class="lab">
@@ -56,7 +56,7 @@
 <div class="lab-consent"><input type="checkbox" id="batch-native-glossary"><label for="batch-native-glossary">F. 전문 용어 보호 실험 (미채택)</label></div>
 <div class="lab-consent"><input type="checkbox" id="batch-native-split"><label for="batch-native-split">E. Chrome 문장 단위 + 보정</label></div>
 <label class="lab-consent"><input type="checkbox" id="batch-consent"> Chrome 양방향 모델 다운로드에 동의합니다.</label>
-<div class="lab-actions"><button id="prepare-ko" class="button" disabled>한→중 모델 준비</button><button id="prepare-zh" class="button" disabled>중→한 모델 준비</button></div><p id="batch-ready" class="status" role="status">양방향 모델 준비 필요</p><p class="status">C/D/E는 두 방향을 각각 직접 클릭해 준비한 후 일괄 실행합니다. A/B는 선택한 경우에만 M2M100 준비 필요. 모델 준비 시간 제외.</p>
+<div class="lab-actions"><button id="prepare-ko" class="button" disabled>한→중 모델 준비</button><button id="prepare-zh" class="button" disabled>중→한 모델 준비</button></div><p id="batch-ready" class="status" role="status">양방향 모델 준비 필요</p><p class="status">C/D/E/F/G는 두 방향을 각각 직접 클릭해 준비한 후 일괄 실행합니다. A/B는 선택한 경우에만 M2M100 준비 필요. 모델 준비 시간 제외.</p>
 <div class="lab-actions"><button id="batch-run" class="button button--primary" disabled>일괄 실행</button><button id="batch-stop" class="button" disabled>일괄 중단</button><button id="batch-export" class="button" disabled>결과 JSON 저장</button></div>
 <progress id="batch-progress" value="0" max="1" aria-label="일괄 진행률"></progress><p id="batch-status" class="status" role="status">실행 전</p>
 <div id="batch-summary"></div><div id="batch-results"></div>

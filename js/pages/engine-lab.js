@@ -9,12 +9,13 @@ import {HOLDOUT_CASES} from "../../data/holdout-cases.mjs?v=151";
 import {CHALLENGE_CASES} from "../../data/challenge-cases.mjs?v=151";
 import {runBenchmark,latencySummary} from "../engine/benchmark.mjs?v=151";
 import {createNativeTranslator} from "../engine/native-translator.mjs?v=151";
-import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=151";
+import {translateWithQuality} from "../engine/translation-pipeline.mjs?v=16";
 import {ENGINE_COMPARISON_CASES} from "../../data/engine-comparison-cases.mjs?v=151";
 import {segmentedNative} from "../engine/segmented-native.mjs?v=151";
+import {contextCandidate} from "../engine/business-context.mjs?v=16";
 const batchNative=createNativeTranslator();
 const $=id=>document.getElementById(id), modes=["whole","split","chrome"];
-const batchModes=[...modes,"native-raw","native-split","native-glossary"];
+const batchModes=[...modes,"native-raw","native-split","native-glossary","native-context"];
 const isNative=m=>m==="chrome"||m.startsWith("native-");
 const outputs={whole:"",split:"",chrome:""};
 let busy=null,generation=0,availability=null,chromeSession=null,chromeAbort=null;
@@ -83,7 +84,7 @@ for(const mode of modes){
 }
 function appendRow(row){
  const card=document.createElement("article");card.className="lab-result";card.dataset.qualityVersion=row.qualityVersion||"";
- for(const value of [row.id+" · "+row.category+" · "+row.mode+" · "+row.status, "원문: "+row.text,"참조: "+row.reference,"출력: "+(row.output||row.error||""),row.raw!==undefined?"보정 전: "+row.raw:"",row.changes?.length?"보정 규칙: "+row.changes.join(", "):"",row.warnings?.length?"검토 필요: "+row.warnings.join(", "):"",row.retry?.candidate?"추가 번역 후보 ("+(row.retry.decision==="adopt-verified-insertion"?"검증 후 자동 채택":"자동 채택 안 함") + "): "+row.retry.candidate:"",row.ms===null?"시간 미측정":"번역 "+row.ms.toFixed(1)+"ms",row.flags?"숫자 검토: 누락 "+(row.flags.missing.join(", ")||"없음")+" / 추가 "+(row.flags.extra.join(", ")||"없음"):""]){const p=document.createElement("p");p.textContent=value;card.append(p);}
+ for(const value of [row.id+" · "+row.category+" · "+row.mode+" · "+row.status, "원문: "+row.text,"참조: "+row.reference,"출력: "+(row.output||row.error||""),row.raw!==undefined?"보정 전: "+row.raw:"",row.changes?.length?"보정 규칙: "+row.changes.join(", "):"",row.warnings?.length?"검토 필요: "+row.warnings.join(", "):"",row.retry?.sourceVariant?"명확화한 원문 (실험): "+row.retry.sourceVariant:"",row.retry?.candidate?"추가 번역 후보 ("+(row.retry.decision==="adopt-verified-insertion"?"검증 후 자동 채택":"자동 채택 안 함") + "): "+row.retry.candidate:"",row.ms===null?"시간 미측정":"번역 "+row.ms.toFixed(1)+"ms",row.flags?"숫자 검토: 누락 "+(row.flags.missing.join(", ")||"없음")+" / 추가 "+(row.flags.extra.join(", ")||"없음"):""]){const p=document.createElement("p");p.textContent=value;card.append(p);}
  if(row.status==="ok"){const label=document.createElement("label");label.textContent="수동 종합 평가 ";const select=document.createElement("select");select.className="field";for(const [v,t] of [["unreviewed","미평가"],["pass","통과"],["minor","개선 필요"],["fail","불합격"]]){const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);}select.addEventListener("change",()=>{row.review=select.value;summary();});label.append(select);card.append(label);}
  $("batch-results").append(card);
 }
@@ -104,6 +105,7 @@ $("batch-run").addEventListener("click",async()=>{
  const unsupported=new Set();
  try{await runBenchmark({cases,modes:selected,isCurrent:()=>id===generation,onRow:(row,n)=>{batchRows.push(row);appendRow(row);$("batch-progress").value=n;$("batch-status").textContent=n+" / "+$("batch-progress").max+" 실행 완료";summary();},translate:async(c,m)=>{
  let session,start;
+ if(m==="native-context"){const start=performance.now();const r=await contextCandidate({text:c.text,source:c.source,target:c.target,signal,translate:r=>batchNative.translate(r)});return {...r,ms:performance.now()-start};}
  if(m==="native-glossary"){const start=performance.now();const r=await protectedGlossaryCandidate({text:c.text,source:c.source,signal,translate:(text,signal)=>batchNative.translate({text,source:c.source,target:c.target,signal})});return {...r,ms:performance.now()-start};}
  if(m==="native-raw"||m==="native-split"){
  start=performance.now();const request={text:c.text,source:c.source,target:c.target,signal};const text=m==="native-raw"?await batchNative.translate(request):(await segmentedNative({...request,translate:r=>batchNative.translate(r)})).text;return {text,ms:performance.now()-start};

@@ -1,0 +1,325 @@
+{
+  "method": "AI desk review of actual engine outputs; not independent bilingual human review; P usable, M minor revision, F major meaning error",
+  "grades": [
+    {
+      "id": "P01-K",
+      "grade": "F"
+    },
+    {
+      "id": "P01-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P02-K",
+      "grade": "F"
+    },
+    {
+      "id": "P02-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P03-K",
+      "grade": "M"
+    },
+    {
+      "id": "P03-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P04-K",
+      "grade": "M"
+    },
+    {
+      "id": "P04-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P05-K",
+      "grade": "M"
+    },
+    {
+      "id": "P05-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P06-K",
+      "grade": "P"
+    },
+    {
+      "id": "P06-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P07-K",
+      "grade": "P"
+    },
+    {
+      "id": "P07-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P08-K",
+      "grade": "M"
+    },
+    {
+      "id": "P08-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P09-K",
+      "grade": "M"
+    },
+    {
+      "id": "P09-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P10-K",
+      "grade": "P"
+    },
+    {
+      "id": "P10-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P11-K",
+      "grade": "M"
+    },
+    {
+      "id": "P11-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P12-K",
+      "grade": "M"
+    },
+    {
+      "id": "P12-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P13-K",
+      "grade": "P"
+    },
+    {
+      "id": "P13-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P14-K",
+      "grade": "M"
+    },
+    {
+      "id": "P14-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P15-K",
+      "grade": "M"
+    },
+    {
+      "id": "P15-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P16-K",
+      "grade": "F"
+    },
+    {
+      "id": "P16-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P17-K",
+      "grade": "F"
+    },
+    {
+      "id": "P17-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P18-K",
+      "grade": "P"
+    },
+    {
+      "id": "P18-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P19-K",
+      "grade": "M"
+    },
+    {
+      "id": "P19-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P20-K",
+      "grade": "P"
+    },
+    {
+      "id": "P20-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P21-K",
+      "grade": "F"
+    },
+    {
+      "id": "P21-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P22-K",
+      "grade": "F"
+    },
+    {
+      "id": "P22-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P23-K",
+      "grade": "F"
+    },
+    {
+      "id": "P23-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P24-K",
+      "grade": "F"
+    },
+    {
+      "id": "P24-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P25-K",
+      "grade": "F"
+    },
+    {
+      "id": "P25-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P26-K",
+      "grade": "F"
+    },
+    {
+      "id": "P26-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P27-K",
+      "grade": "M"
+    },
+    {
+      "id": "P27-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P28-K",
+      "grade": "P"
+    },
+    {
+      "id": "P28-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P29-K",
+      "grade": "P"
+    },
+    {
+      "id": "P29-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P30-K",
+      "grade": "F"
+    },
+    {
+      "id": "P30-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P31-K",
+      "grade": "P"
+    },
+    {
+      "id": "P31-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P32-K",
+      "grade": "P"
+    },
+    {
+      "id": "P32-Z",
+      "grade": "M"
+    },
+    {
+      "id": "P33-K",
+      "grade": "F"
+    },
+    {
+      "id": "P33-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P34-K",
+      "grade": "P"
+    },
+    {
+      "id": "P34-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P35-K",
+      "grade": "P"
+    },
+    {
+      "id": "P35-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P36-K",
+      "grade": "M"
+    },
+    {
+      "id": "P36-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P37-K",
+      "grade": "M"
+    },
+    {
+      "id": "P37-Z",
+      "grade": "P"
+    },
+    {
+      "id": "P38-K",
+      "grade": "F"
+    },
+    {
+      "id": "P38-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P39-K",
+      "grade": "F"
+    },
+    {
+      "id": "P39-Z",
+      "grade": "F"
+    },
+    {
+      "id": "P40-K",
+      "grade": "M"
+    },
+    {
+      "id": "P40-Z",
+      "grade": "F"
+    }
+  ]
+}

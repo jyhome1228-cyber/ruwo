@@ -3,10 +3,11 @@ import {splitSentences} from "./sentence-translation.mjs?v=151";
 import {sourceVariant} from "./source-normalization.mjs?v=151";
 import {evaluateCandidate,verifiedWalkingInsertion} from "./candidate-selection.mjs?v=151";
 import {verifiedQuestionRecovery} from "./segmented-native.mjs?v=151";
-export const PIPELINE_VERSION="ruwo-pipeline-5";
+import {businessWarnings} from "./business-context.mjs?v=16";
+export const PIPELINE_VERSION="ruwo-pipeline-6";
 const questions=t=>(t.match(/[?？]/g)||[]).length;
 const quoted=t=>/["“”‘’「」『』]/u.test(t);
-export async function translateWithQuality({text,source,target,signal,translate,onRetry=()=>{}}){
+async function translateBaseline({text,source,target,signal,translate,onRetry=()=>{}}){
  const check=()=>{if(signal?.aborted)throw new DOMException("취소됨","AbortError");};
  const request={text,source,target,signal};
  check();const raw=await translate(request);check();
@@ -42,3 +43,8 @@ export async function translateWithQuality({text,source,target,signal,translate,
  }catch(e){check();return {...original,retry:{decision:"retry-failed",error:String(e.message||e),ms:performance.now()-start}};}
 }
 
+
+export async function translateWithQuality(request){
+ const result=await translateBaseline(request);
+ return {...result,warnings:[...new Set([...result.warnings,...businessWarnings({text:request.text,source:request.source,output:result.text})])]};
+}
